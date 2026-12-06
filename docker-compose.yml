@@ -12,15 +12,15 @@ services:
       timeout: 5s
       retries: 10
 
-  backend:
-    build: ./backend
+  api:
+    build: ./api
     restart: unless-stopped
     environment:
       NODE_ENV: production
       PORT: "3000"
       LOG_LEVEL: info
       MONGODB_URI: mongodb://mongo:27017/yirfo
-      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-dev-only-access-secret-change-me-min-32-chars-please}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Set JWT_ACCESS_SECRET in the root .env file}
       ACCESS_TOKEN_TTL: 15m
       REFRESH_TTL_DAYS: "30"
       RATE_LIMIT_AUTH_MAX: "30"
