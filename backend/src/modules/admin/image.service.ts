@@ -68,7 +68,12 @@ function presignRequest(
   const dateStamp = amzDate.slice(0, 8);
   const credentialScope = `${dateStamp}/${config.region}/s3/aws4_request`;
 
-  const canonicalUri = `/${config.bucket}/${key.split('/').map(encodeURIComponent).join('/')}`;
+  // Some S3-compatible services, including Supabase Storage, mount their S3
+  // API below a path (for example `/storage/v1/s3`). SigV4 must sign that
+  // prefix as part of the request URI as well as the bucket and object key.
+  const endpointPath = new URL(config.endpoint).pathname.replace(/\/+$/, '');
+  const objectPath = `/${config.bucket}/${key.split('/').map(encodeURIComponent).join('/')}`;
+  const canonicalUri = `${endpointPath}${objectPath}`;
   const query = new URLSearchParams({
     'X-Amz-Algorithm': 'AWS4-HMAC-SHA256',
     'X-Amz-Credential': `${config.accessKeyId}/${credentialScope}`,
@@ -97,7 +102,7 @@ function presignRequest(
   const signingKey = hmac(hmac(hmac(hmac(`AWS4${config.secretAccessKey}`, dateStamp), config.region), 's3'), 'aws4_request');
   const signature = crypto.createHmac('sha256', signingKey).update(stringToSign, 'utf8').digest('hex');
 
-  return `${config.endpoint}${canonicalUri}?${query.toString()}&X-Amz-Signature=${signature}`;
+  return `${config.endpoint}${objectPath}?${query.toString()}&X-Amz-Signature=${signature}`;
 }
 
 async function s3Head(config: S3Config, key: string): Promise<{ size: number } | null> {

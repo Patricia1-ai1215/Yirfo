@@ -70,9 +70,9 @@ describe('Clinic image upload controls (R26–R29)', () => {
     'S3_PUBLIC_BASE_URL',
   ] as const;
 
-  function configureStorage(): () => void {
+  function configureStorage(endpoint = 'https://s3.example.test'): () => void {
     const previous = Object.fromEntries(storageVariables.map((name) => [name, process.env[name]]));
-    process.env.S3_ENDPOINT = 'https://s3.example.test';
+    process.env.S3_ENDPOINT = endpoint;
     process.env.S3_REGION = 'auto';
     process.env.S3_BUCKET = 'clinic-images';
     process.env.S3_ACCESS_KEY_ID = 'test-access-key';
@@ -107,6 +107,24 @@ describe('Clinic image upload controls (R26–R29)', () => {
         .send({ kind: 'LOGO', contentType: 'image/png', sizeBytes: 1024 });
       assert.equal(limited.status, 429);
       assert.equal(limited.body.error.code, 'RATE_LIMITED');
+    } finally {
+      restoreStorage();
+    }
+  });
+
+  it('includes a path-based S3 endpoint prefix in presigned upload URLs', async () => {
+    const restoreStorage = configureStorage('https://project.storage.example.test/storage/v1/s3');
+    try {
+      const { clinic, accessToken } = await makeClinicWithOwner({ name: 'Path-based S3 endpoint clinic' });
+      const response = await request(app)
+        .post(`/api/v1/admin/clinics/${clinic._id}/images/upload-url`)
+        .set(await bearer(accessToken))
+        .send({ kind: 'LOGO', contentType: 'image/png', sizeBytes: 1024 });
+
+      assert.equal(response.status, 200);
+      const uploadUrl = new URL(response.body.data.uploadUrl);
+      assert.match(uploadUrl.pathname, /^\/storage\/v1\/s3\/clinic-images\/clinics\//);
+      assert.ok(uploadUrl.searchParams.get('X-Amz-Signature'));
     } finally {
       restoreStorage();
     }
