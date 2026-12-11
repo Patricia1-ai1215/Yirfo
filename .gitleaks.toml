@@ -1,0 +1,8 @@
+[allowlist]
+description = "Known public local-demo and test-only credentials; never use in production"
+regexTarget = "secret"
+regexes = [
+  '''test-only-secret-0123456789abcdef0123456789''',
+  '''dev-only-access-secret-change-me-min-32-chars-please''',
+  '''(Super|Admin|Patient|Reception|Doctor)#2026''',
+]

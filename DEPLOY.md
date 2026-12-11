@@ -1,93 +1,129 @@
-# Deploy YirfoHealthQueue API to Render
+# Deploying YirfoHqueue — from laptop to a public URL
 
-This guide targets the backend currently being run and tested: the `api/`
-directory (package version 1.0.1). It does not target the separate `backend/`
-directory.
+This guide takes the backend from your machine to a **free** public hosting with
+a browsable API documentation at `https://<your-app>.onrender.com/api/docs`.
 
-GitHub repository: <https://github.com/Patricia1-ai1215/Yirfo>
+Stack used here: **MongoDB Atlas (free M0)** + **Render (free web service)**.
+Docker / Fly.io alternatives are at the bottom.
 
-## Requirements
+---
 
-- GitHub access to the Yirfo repository
-- A MongoDB Atlas cluster and database user
-- A Render account connected to the Yirfo repository
-- Node.js 24 or later for local commands
+## 0. Prerequisites
 
-## 1. Configure MongoDB Atlas
+- The Render-linked GitHub branch must contain the complete `backend/` directory.
+  Do not commit local `.env` files or use `git add .` to prepare a deployment;
+  configure secrets in Render instead.
+- A GitHub account, a MongoDB Atlas account, and a Render account.
 
-1. In Atlas, create a database user with read/write access only to the
-   application database.
-2. In **Network Access**, allow the Render service's outbound addresses. Avoid
-   `0.0.0.0/0` unless you deliberately accept that wider exposure.
-3. Select **Connect → Drivers → Node.js** and copy the connection string.
-   Replace its password placeholder with the database user's password, URL
-   encoding special characters if necessary, and use the database name `yirfo`.
-4. Store the finished URI only as a secret environment variable in Render. Do
-   not commit it or paste it into project files.
+## 1. MongoDB Atlas — free M0 cluster (≈ 5 min)
 
-## 2. Create the Render web service
+1. <https://www.mongodb.com/cloud/atlas> → sign up → **Build a database** → **M0 FREE**.
+2. **Database Access** → Add New Database User
+   - user: `yirfo_api` — generate and store a unique password securely
+   - grant read/write access only to the `yirfo` application database
+3. **Network Access** → allow the Render service's outbound IPs where possible.
+   If you choose a broader network rule because the service uses dynamic IPs,
+   understand that it permits connection attempts from any address; use a strong,
+   unique database password and a database-scoped role.
+4. **Connect → Drivers** → copy the SRV string, it looks like:
+   `mongodb+srv://yirfo_api:<password>@cluster0.xxxxx.mongodb.net/`
+   - Replace `<password>` — **URL-encode special characters** (`@` → `%40`, `#` → `%23`…).
+   - Append the database name: `…mongodb.net/yirfo`
 
-In Render, create a Web Service from the Yirfo GitHub repository and select the
-branch containing the API. Use these settings:
+## 2. Render — free web service (≈ 5 min)
+
+1. <https://render.com> → sign in with GitHub → **New + → Web Service**.
+2. Pick the `yirfo-healthqueue` repository.
+3. Settings:
 
 | Setting | Value |
 |---|---|
-| Root Directory | `api` |
-| Runtime | Node |
+| Root Directory | `backend` |
+| Runtime | **Node** |
 | Build Command | `npm ci` |
 | Start Command | `npm start` |
 | Health Check Path | `/health` |
+| Instance Type | Free |
 
-Set these environment variables in Render:
+4. **Environment variables** (Render → Environment):
 
-| Name | Value |
-|---|---|
-| `NODE_ENV` | `production` |
-| `MONGODB_URI` | Your rotated Atlas URI, stored as a secret |
-| `JWT_ACCESS_SECRET` | A newly generated random secret (at least 32 characters) |
-| `CORS_ORIGINS` | Your Flutter web origin, if using Flutter web |
+| Key | Value | Notes |
+|---|---|---|
+| `NODE_ENV` | `production` | |
+| `MONGODB_URI` | `mongodb+srv://…/yirfo` | from Atlas step 1.4 — **Atlas handles transactions (R32) out of the box** |
+| `JWT_ACCESS_SECRET` | (new `openssl rand -hex 32`) | **generate a fresh one — never reuse the dev secret** |
+| `CLINIC_APPROVAL_REQUIRED` | `true` | v1.6 — new clinics wait for SUPER_ADMIN approval (R32/R34). `false` = immediate activation, for demos only |
+| `CORS_ORIGINS` | `https://<your-flutter-web-domain>` | production requires exact HTTPS browser origins; Android/iOS apps don't need CORS |
+| `S3_ENDPOINT` | HTTPS S3-compatible endpoint | required in production for clinic images |
+| `S3_REGION` | provider region, or `auto` | |
+| `S3_BUCKET` | private, non-listable bucket | grant only object upload/read/delete permissions required by the API |
+| `S3_ACCESS_KEY_ID` | storage access key | supply through the hosting provider's secret manager |
+| `S3_SECRET_ACCESS_KEY` | storage secret | supply through the hosting provider's secret manager |
+| `S3_PUBLIC_BASE_URL` | HTTPS CDN/object base URL | patients receive only this public image URL |
 
-Generate a JWT secret locally with `openssl rand -hex 32`. Add the result
-directly to Render's secret environment settings; do not commit or share it.
+Optional (already defaulted in code): `ACCESS_TOKEN_TTL=15m`,
+`REFRESH_TTL_DAYS=30`, `RATE_LIMIT_AUTH_MAX=30`, `RATE_LIMIT_GLOBAL_MAX=600`,
+`RATE_LIMIT_ONBOARDING_MAX=5`, and `AVG_CONSULTATION_MINUTES=10`. Production
+startup refuses to run without Atlas, HTTPS browser origins, and the `S3_*`
+image-storage settings; the image cleanup worker runs every minute and deletes
+unconfirmed objects once they have been pending for one hour.
 
-## 3. Create the first administrator
+Configure the bucket as non-listable and allow browser `PUT` requests from only
+the deployed Flutter Web origin (with the `Content-Type` request header). The
+API generates short-lived upload URLs; it verifies stored file size and magic
+bytes before publishing an image URL.
 
-Do not run `npm run seed` against the production database; it creates demo
-accounts. After Render's environment is configured, create the first admin from
-a trusted local terminal. Set `MONGODB_URI` in a local, ignored `api/.env`
-first, and ensure the file also contains a fresh `JWT_ACCESS_SECRET` of at
-least 32 characters; environment validation requires both. The npm script
-loads that file:
+5. **Create Web Service** — first deploy takes ~3–5 min (argon2 compiles).
+
+`PORT` is injected by Render automatically; the code reads it.
+
+## 3. Verify
+
+```
+https://<your-app>.onrender.com/health     → {"status":"ok",…}
+https://<your-app>.onrender.com/api/docs   → browsable API documentation
+```
+
+## 4. Create demo data (local development only)
 
 ```powershell
-cd .\api
-npm run create-admin -- admin@example.com "Platform Admin"
+cd backend
+npm run seed
 ```
 
-The script prints a one-time temporary password. Deliver it securely and have
-the administrator change it at first login. Never place the database URI or
-temporary password in source control.
+**Do not run `npm run seed` against an existing or production database.** It
+deletes all current users, clinics, appointments, tickets, and audit records
+before creating the demo accounts. Use a separate local development database.
 
-## 4. Verify
+For a clean production base, create only the first platform administrator:
 
-After deployment, open:
-
-```text
-https://<your-render-service>.onrender.com/health
+```powershell
+npm run create-super-admin -- super@yirfo.bf "Platform Owner"
+# → prints a one-time temporary password (R19); change it at first login
 ```
 
-It should return a JSON response with `"status":"ok"`. Then test login and
-role-specific routes using real accounts and IDs in a staging environment
-before testing any operations that modify queue or clinic data.
+Then the real v1.6 flow runs by itself, without any server access:
 
-## Notes
+1. A clinic opens **« Inscrire ma clinique »** → `POST /api/v1/onboarding/clinics`
+   → receives its **code** + status `PENDING` (R32/R33).
+2. The SUPER_ADMIN logs into the platform space and **approves** the clinic (R34).
+3. The owner logs in, creates doctors/receptionists; patients join by code or list (R35).
 
-- The `api/` service is version 1.0.1. Its current API does not expose
-  `/api/docs`; use `api/requests.http` and the automated tests for its route
-  contract.
-- `docker compose up` reads `JWT_ACCESS_SECRET` from a root `.env` file; it
-  intentionally has no weak default. Keep that file untracked.
-- The in-memory SSE registry is intended for a single running service
-  instance.
-- Render free instances may sleep when idle. The first request after sleeping
-  can take longer.
+## 5. Known limits of the free tier
+
+- **Render free instances sleep** after ~15 min without traffic; the first
+  request then takes ~50 s to wake. For the jury demo, open `/health` in a tab
+  a minute before presenting (or add an UptimeRobot ping every 10 min).
+- One backend instance: the SSE registry is in-memory (cahier section 9) — fine.
+- Atlas M0: 512 MB storage — years of queue data, fine.
+- Transactions (onboarding R32, ownership R36) require a **replica set**:
+  Atlas is always one; local dev uses the `docker-compose.yml` single-node RS.
+
+## 6. Alternatives
+
+- **Docker anywhere**: `backend/Dockerfile` runs the production configuration.
+  Supply an Atlas SRV `MONGODB_URI`, strong `JWT_ACCESS_SECRET`, HTTPS
+  `CORS_ORIGINS`, and every required `S3_*` setting from the table above; the
+  container intentionally refuses to start in production without them.
+- **Fly.io**: `fly launch` in `backend/`, same env vars, `fly deploy`.
+- **Railway**: same repo + root dir; has a shell, useful for seeding from the box.

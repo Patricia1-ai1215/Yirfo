@@ -3,21 +3,80 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, deploy/api-v1.0.1]
 
 jobs:
-  api:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan repository for committed secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  backend:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: api
+        working-directory: backend
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+        options: >-
+          --replSet rs0
+          --health-cmd "mongosh --quiet --eval 'try { rs.status().ok } catch (e) { rs.initiate({_id:\"rs0\", members:[{_id:0, host:\"127.0.0.1:27017\"}]}).ok }'"
+          --health-interval 5s
+          --health-timeout 10s
+          --health-retries 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: api/package-lock.json
+          cache-dependency-path: backend/package-lock.json
       - run: npm ci
       - run: npm run typecheck
+      # Wait for the PRIMARY (the election runs right after rs.initiate) —
+      # v1.6 transactions (R32 onboarding, R36 ownership) require it.
+      - name: Wait for MongoDB PRIMARY
+        run: |
+          node --input-type=module -e "
+            import { MongoClient } from 'mongodb';
+            for (let i = 0; i < 60; i++) {
+              try {
+                const c = new MongoClient('mongodb://127.0.0.1:27017/?directConnection=true');
+                await c.connect();
+                const s = await c.db('admin').command({ replSetGetStatus: 1 });
+                if ((s.members ?? []).some((m) => m.stateStr === 'PRIMARY')) { console.log('PRIMARY up'); await c.close(); process.exit(0); }
+                await c.close();
+              } catch { /* not yet */ }
+              await new Promise((r) => setTimeout(r, 1000));
+            }
+            console.error('PRIMARY never elected'); process.exit(1);
+          "
       - run: npm test
+        env:
+          NODE_ENV: test
+          MONGODB_URI_TEST: mongodb://127.0.0.1:27017/yirfo_test?replicaSet=rs0
+
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --set-exit-if-changed lib test tool
+      - run: flutter analyze
+      - run: flutter test
