@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="fr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SA3. Détail clinique Super Admin (Sombre) — YirfoHealthQueue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0F766E',
+        'brand-teal-dark': '#2DD4BF',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CCFBF1',
+        'light-on-primary-container': '#003733',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9E5E2',
+        'light-on-secondary-container': '#1E3532',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#370E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F7F9',
+        'light-surface-container': '#EEF2F5',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#434847',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#DCE4E2',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#2DD4BF',
+        'light-status-waiting': '#B45309',
+        'light-on-status-waiting': '#FFFFFF',
+        'light-status-waiting-container': '#FEF3C7',
+        'light-on-status-waiting-container': '#78350F',
+        'light-status-called': '#15803D',
+        'light-on-status-called': '#FFFFFF',
+        'light-status-called-container': '#DCFCE7',
+        'light-on-status-called-container': '#14532D',
+        'light-status-done': '#475569',
+        'light-on-status-done': '#FFFFFF',
+        'light-status-done-container': '#F1F5F9',
+        'light-on-status-done-container': '#334155',
+        'light-status-cancelled': '#B91C1C',
+        'light-on-status-cancelled': '#FFFFFF',
+        'light-status-cancelled-container': '#FEE2E2',
+        'light-on-status-cancelled-container': '#7F1D1D',
+        'dark-primary': '#2DD4BF',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#ACCDC8',
+        'dark-on-secondary': '#173532',
+        'dark-secondary-container': '#283D3A',
+        'dark-on-secondary-container': '#D9E5E2',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#72361B',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1110',
+        'dark-on-background': '#E2E8E7',
+        'dark-surface': '#0B1110',
+        'dark-surface-dim': '#0B1110',
+        'dark-surface-bright': '#263330',
+        'dark-surface-container-lowest': '#080D0C',
+        'dark-surface-container-low': '#111917',
+        'dark-surface-container': '#16201E',
+        'dark-surface-container-high': '#1E2B28',
+        'dark-surface-container-highest': '#273633',
+        'dark-on-surface': '#E2E8E7',
+        'dark-surface-variant': '#2E3D3A',
+        'dark-on-surface-variant': '#B0BEBC',
+        'dark-outline': '#7A8A88',
+        'dark-outline-variant': '#2E3D3A',
+        'dark-inverse-surface': '#E2E8E7',
+        'dark-inverse-on-surface': '#181C1C',
+        'dark-inverse-primary': '#0F766E',
+        'dark-status-waiting': '#FBBF24',
+        'dark-on-status-waiting': '#451A03',
+        'dark-status-waiting-container': '#451A03',
+        'dark-on-status-waiting-container': '#FDE68A',
+        'dark-status-called': '#4ADE80',
+        'dark-on-status-called': '#052E16',
+        'dark-status-called-container': '#052E16',
+        'dark-on-status-called-container': '#BBF7D0',
+        'dark-status-done': '#94A3B8',
+        'dark-on-status-done': '#0F172A',
+        'dark-status-done-container': '#1E293B',
+        'dark-on-status-done-container': '#E2E8F0',
+        'dark-status-cancelled': '#F87171',
+        'dark-on-status-cancelled': '#450A0A',
+        'dark-status-cancelled-container': '#450A0A',
+        'dark-on-status-cancelled-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col justify-end bg-dark-surface-container-lowest/70" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Bottom Sheet Détail clinique -->
+    <section id="detail-sheet" class="w-full rounded-t-xl bg-dark-surface-container border-t border-dark-outline-variant p-5 pb-8 flex flex-col gap-5 shadow-xl">
+      <div class="w-10 h-1 rounded-full bg-dark-outline-variant mx-auto"></div>
+
+      <div class="flex items-start justify-between gap-2 relative">
+        <div class="flex items-start gap-3 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAY4pj-_hKBjVwvOlUMud8AtqmFxWwj7wL2NhcvWtc6HMlKoXVJj623_P4VL-rz1uuqp_EmQwwyd-S-XlZSdeoEFV1iC9vq9jfj0IDX1GF4UGfQUBNr_3LPr8e91gZ3bySaBOyUWkA-8ivUO0ffRaItCJ2hxpTcx5KuECxsS9JsrntJnzWspreirxt69b4sS5l1rc4R9WKtFubxKnu5QY0bwF9qyxxQ-RTZZdLvl0qp83Yd5mD6iho_c8FGdg" alt="Clinique Espoir" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-dark-outline-variant">
+          <div class="min-w-0 flex flex-col gap-1.5">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Clinique Espoir</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Ouagadougou · Inscrite le 05 déc. 2026</p>
+            <span class="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-status-waiting-container text-dark-on-status-waiting-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">hourglass_top</span>
+              En attente
+            </span>
+          </div>
+        </div>
+
+        <button type="button" onclick="toggleMoreMenu()" aria-label="Options de la clinique" class="w-12 h-12 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">more_vert</span>
+        </button>
+
+        <div id="sa-detail-menu" class="hidden absolute right-0 top-12 w-56 rounded-lg bg-dark-surface-container-high border border-dark-outline-variant shadow-lg py-1 z-30">
+          <button type="button" onclick="toggleMoreMenu()" class="w-full min-h-[48px] px-4 flex items-center gap-2.5 text-left font-body text-body-md text-dark-status-called hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+            <span>Valider la demande</span>
+          </button>
+          <button type="button" onclick="openRejectSheet()" class="w-full min-h-[48px] px-4 flex items-center gap-2.5 text-left font-body text-body-md text-dark-error hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+            <span>Refuser la demande</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Propriétaire -->
+      <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-4 flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Propriétaire</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Ousmane Traoré</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">o.traore@espoir.bf</span>
+      </div>
+
+      <!-- Compteurs -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-4 flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Médecins</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface tabular-nums">6</span>
+        </div>
+        <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-4 flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Personnel</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface tabular-nums">10</span>
+        </div>
+      </div>
+
+      <!-- Note confidentialité -->
+      <div class="rounded-md bg-dark-secondary-container text-dark-on-secondary-container px-4 py-3 flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">shield_lock</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">Aucune donnée de patient n&#39;est accessible ici</span>
+      </div>
+
+      <button type="button" class="w-full min-h-[56px] px-6 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+        <span data-design-text-token="label-lg">Valider</span>
+      </button>
+    </section>
+
+    <!-- Bottom Sheet : Refuser la demande -->
+    <section id="reject-sheet" class="hidden w-full rounded-t-xl bg-dark-surface-container border-t border-dark-outline-variant p-5 pb-8 flex flex-col gap-4 shadow-xl">
+      <div class="w-10 h-1 rounded-full bg-dark-outline-variant mx-auto"></div>
+      <div class="flex items-center justify-between gap-2">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Refuser la demande</h2>
+        <button type="button" onclick="closeRejectSheet()" aria-label="Fermer" class="w-12 h-12 rounded-full flex items-center justify-center text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Motif *</span>
+        <textarea rows="3" required placeholder="Indiquez le motif du refus..." class="w-full p-4 rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-body-lg text-dark-on-surface focus:border-dark-error focus:ring-1 focus:ring-dark-error outline-none"></textarea>
+      </label>
+      <button type="button" onclick="closeRejectSheet()" class="w-full min-h-[56px] px-6 rounded-lg bg-dark-error text-dark-on-error font-label text-label-lg inline-flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+        <span data-design-text-token="label-lg">Confirmer le refus</span>
+      </button>
+    </section>
+  </div>
+
+  <script>
+    function toggleMoreMenu() {
+      document.getElementById('sa-detail-menu').classList.toggle('hidden');
+    }
+    function openRejectSheet() {
+      document.getElementById('sa-detail-menu').classList.add('hidden');
+      document.getElementById('detail-sheet').classList.add('hidden');
+      document.getElementById('reject-sheet').classList.remove('hidden');
+    }
+    function closeRejectSheet() {
+      document.getElementById('reject-sheet').classList.add('hidden');
+      document.getElementById('detail-sheet').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

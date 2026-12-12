@@ -62,30 +62,6 @@ export const createStaffSchema = z.object({
   }),
 });
 
-export const createStaffInvitationSchema = z.object({
-  body: z
-    .object({
-      email: z.string().trim().toLowerCase().pipe(z.email('Enter a valid email address')),
-      role: z.enum(['RECEPTIONIST', 'DOCTOR']),
-      doctor: z
-        .object({
-          speciality: z.string().trim().min(2).max(80),
-          slotMinutes: z.coerce.number().int().min(5).max(120).default(20),
-          schedule: scheduleBody.default([]),
-        })
-        .optional(),
-    })
-    .superRefine((body, context) => {
-      if (body.role === 'DOCTOR' && !body.doctor) {
-        context.addIssue({
-          code: 'custom',
-          path: ['doctor'],
-          message: 'A doctor invitation requires a speciality',
-        });
-      }
-    }),
-});
-
 export const listUsersSchema = z.object({
   query: listQuerySchema.extend({
     role: z.enum(['PATIENT', 'RECEPTIONIST', 'DOCTOR', 'ADMIN']).optional(),

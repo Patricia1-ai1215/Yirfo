@@ -3,14 +3,12 @@ import assert from 'node:assert/strict';
 import request from 'supertest';
 
 import { User } from '../src/modules/auth/user.model.js';
-import { Doctor } from '../src/modules/doctors/doctor.model.js';
 import {
   app,
   bearer,
   clearDb,
   createUserDirect,
   registerPatient,
-  seedClinic,
   setupDb,
   STRONG_PASSWORD,
   teardownDb,
@@ -227,79 +225,6 @@ describe('GET /api/v1/auth/me', () => {
   it('401 with a garbage token', async () => {
     const res = await request(app).get(`${API}/me`).set(await bearer('not-a-jwt'));
     assert.equal(res.status, 401);
-  });
-});
-
-describe('PATCH /api/v1/auth/me', () => {
-  it('updates only the connected user name and phone', async () => {
-    const session = await registerPatient('Awa Kaboré');
-    const res = await request(app)
-      .patch(`${API}/me`)
-      .set(await bearer(session.accessToken))
-      .send({
-        name: 'Awa Traoré',
-        phone: '+22670123456',
-        email: 'attacker@example.bf',
-        role: 'ADMIN',
-      });
-
-    assert.equal(res.status, 200);
-    assert.equal(res.body.user.name, 'Awa Traoré');
-    assert.equal(res.body.user.phone, '+22670123456');
-    assert.equal(res.body.user.email, session.user.email);
-    assert.equal(res.body.user.role, 'PATIENT');
-
-    const saved = await User.findById(res.body.user.id);
-    assert.equal(saved?.name, 'Awa Traoré');
-    assert.equal(saved?.phone, '+22670123456');
-    assert.equal(saved?.role, 'PATIENT');
-  });
-
-  it('requires a valid phone number when one is provided', async () => {
-    const session = await registerPatient();
-    const res = await request(app)
-      .patch(`${API}/me`)
-      .set(await bearer(session.accessToken))
-      .send({ name: 'Awa Kaboré', phone: '123' });
-
-    assert.equal(res.status, 422);
-  });
-
-  it('keeps the doctor account name and doctor profile name in sync', async () => {
-    const clinic = await seedClinic();
-    const doctorUser = await createUserDirect('DOCTOR', {
-      name: 'Dr Initial Name',
-      clinicId: clinic._id,
-    });
-    const doctorProfile = await Doctor.create({
-      clinicId: clinic._id,
-      userId: doctorUser._id,
-      fullName: doctorUser.name,
-      speciality: 'Médecine générale',
-      slotMinutes: 20,
-      schedule: [0, 1, 2, 3, 4, 5, 6].map((weekday) => ({
-        weekday,
-        start: '07:00',
-        end: '19:00',
-      })),
-    });
-    doctorUser.doctorId = doctorProfile._id;
-    await doctorUser.save();
-    const login = await request(app)
-      .post(`${API}/login`)
-      .send({ email: doctorUser.email, password: STRONG_PASSWORD });
-
-    const res = await request(app)
-      .patch(`${API}/me`)
-      .set(await bearer(login.body.accessToken))
-      .send({ name: 'Dr Updated Name' });
-
-    assert.equal(res.status, 200);
-    assert.equal(res.body.user.name, 'Dr Updated Name');
-    assert.equal(
-      (await Doctor.findById(doctorProfile._id))?.fullName,
-      'Dr Updated Name',
-    );
   });
 });
 

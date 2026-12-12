@@ -5,7 +5,6 @@ import { connectDb, disconnectDb } from '../config/db.js';
 import { env } from '../config/env.js';
 import { logger } from '../shared/logger.js';
 import { User } from '../modules/auth/user.model.js';
-import { temporaryPasswordExpiry } from '../modules/auth/temporary-password.js';
 
 // R20: the first administrator is created by this script, never by the public API.
 // Usage:  npm run create-admin -- admin@yirfo.bf "Admin Name"
@@ -36,7 +35,6 @@ async function main(): Promise<void> {
     passwordHash: await argon2.hash(temporaryPassword, { type: argon2.argon2id }),
     role: 'ADMIN',
     mustChangePassword: true,
-    temporaryPasswordExpiresAt: temporaryPasswordExpiry(),
     createdBy: 'script:create-admin',
   });
 

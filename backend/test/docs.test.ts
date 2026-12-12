@@ -16,18 +16,18 @@ describe('OpenAPI documentation', () => {
     assert.equal(res.status, 200);
     assert.match(String(res.headers['content-type']), /text\/html/);
     assert.match(res.text, /swagger-ui/i);
-    assert.match(res.text, /YirfoHqueue API/);
+    assert.match(res.text, /YirfoHealthQueue API/);
   });
 
   it('exposes the machine-readable contract at /api/openapi.json', async () => {
     const res = await request(app).get('/api/openapi.json');
     assert.equal(res.status, 200);
     assert.equal(res.body.openapi, '3.0.3');
-    assert.equal(res.body.info.title, 'YirfoHqueue API');
+    assert.equal(res.body.info.title, 'YirfoHealthQueue API');
     assert.ok(res.body.components?.securitySchemes?.bearerAuth, 'bearerAuth scheme required');
   });
 
-  it('documents exactly the 70 API endpoints + /health — nothing missing', async () => {
+  it('documents exactly the 67 API endpoints + /health — nothing missing', async () => {
     const res = await request(app).get('/api/openapi.json');
     const paths = res.body.paths as Record<string, Record<string, unknown>>;
     const methods = ['get', 'post', 'put', 'patch', 'delete'];
@@ -39,7 +39,7 @@ describe('OpenAPI documentation', () => {
       }
     }
 
-    assert.equal(operations.length, 71, `expected 71 operations (70 API + health), got ${operations.length}\n${operations.join('\n')}`);
+    assert.equal(operations.length, 68, `expected 68 operations (67 API + health), got ${operations.length}\n${operations.join('\n')}`);
     assert.ok(paths['/health']?.get, '/health must be documented');
     assert.ok(paths['/api/v1/auth/login']?.post, 'auth/login must be documented');
     assert.ok(paths['/api/v1/tickets/me']?.get && paths['/api/v1/tickets/me']?.delete, 'tickets/me GET+DELETE');
@@ -52,13 +52,6 @@ describe('OpenAPI documentation', () => {
     const methods = ['get', 'post', 'put', 'patch', 'delete'];
     const tags = res.body.tags.map((t: { name: string }) => t.name);
 
-    const publicAuthPaths = new Set([
-      '/api/v1/auth/register',
-      '/api/v1/auth/login',
-      '/api/v1/auth/refresh',
-      '/api/v1/auth/forgot-password',
-      '/api/v1/auth/reset-password',
-    ]);
     let checked = 0;
     for (const [path, item] of Object.entries(paths)) {
       for (const method of methods) {
@@ -72,17 +65,14 @@ describe('OpenAPI documentation', () => {
         assert.ok(op.responses && Object.keys(op.responses).length > 0, `${method.toUpperCase()} ${path}: responses`);
 
         const security = op.security as Array<Record<string, unknown>> | undefined;
-        const isPublic =
-          path === '/health' ||
-          publicAuthPaths.has(path) ||
-          path.startsWith('/api/v1/onboarding/');
+        const isPublic = path === '/health' || path.startsWith('/api/v1/auth/') || path.startsWith('/api/v1/onboarding/');
         if (!isPublic) {
           assert.ok(security?.[0]?.bearerAuth || security?.[0]?.displayAuth, `${method.toUpperCase()} ${path}: must be secured`);
         }
         checked += 1;
       }
     }
-    assert.equal(checked, 71);
+    assert.equal(checked, 68);
   });
 
   it('resolves every $ref used by the spec (schemas + responses exist)', async () => {

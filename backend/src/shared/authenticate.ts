@@ -5,7 +5,6 @@ import { env } from '../config/env.js';
 import { User, STAFF_ROLES } from '../modules/auth/user.model.js';
 import { Clinic } from '../modules/clinics/clinic.model.js';
 import { AppError, ErrorCode } from './errors.js';
-import { isTemporaryPasswordExpired } from '../modules/auth/temporary-password.js';
 
 const accessSecret = new TextEncoder().encode(env.JWT_ACCESS_SECRET);
 
@@ -33,7 +32,7 @@ export async function authenticate(req: Request, _res: Response, next: NextFunct
     return next(AppError.unauthorized('Invalid or expired access token'));
   }
 
-  const user = await User.findById(userId).select('+temporaryPasswordExpiresAt');
+  const user = await User.findById(userId);
   if (!user || !user.isActive) {
     return next(AppError.unauthorized('Session no longer valid'));
   }
@@ -48,38 +47,6 @@ export async function authenticate(req: Request, _res: Response, next: NextFunct
           403,
           ErrorCode.CLINIC_NOT_ACTIVE,
           'Your clinic is not active — contact the platform administrator',
-        ),
-      );
-    }
-  }
-
-  if (user.mustChangePassword) {
-    const path = req.originalUrl.split('?', 1)[0];
-    const isAllowed =
-      (req.method === 'GET' && path === '/api/v1/auth/me') ||
-      (req.method === 'POST' && path === '/api/v1/auth/logout') ||
-      (req.method === 'POST' && path === '/api/v1/auth/change-password');
-
-    if (!isAllowed) {
-      return next(
-        new AppError(
-          403,
-          ErrorCode.PASSWORD_CHANGE_REQUIRED,
-          'Change the temporary password before using this service',
-        ),
-      );
-    }
-
-    if (
-      req.method === 'POST' &&
-      path === '/api/v1/auth/change-password' &&
-      isTemporaryPasswordExpired(user)
-    ) {
-      return next(
-        new AppError(
-          403,
-          ErrorCode.TEMPORARY_PASSWORD_EXPIRED,
-          'The temporary password has expired — contact your clinic administrator',
         ),
       );
     }

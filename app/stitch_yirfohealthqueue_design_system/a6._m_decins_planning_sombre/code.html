@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="fr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A6. Médecins &amp; Planning (Sombre) — YirfoHealthQueue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0F766E',
+        'brand-teal-dark': '#2DD4BF',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CCFBF1',
+        'light-on-primary-container': '#003733',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9E5E2',
+        'light-on-secondary-container': '#1E3532',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#370E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F7F9',
+        'light-surface-container': '#EEF2F5',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#434847',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#DCE4E2',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#2DD4BF',
+        'light-status-waiting': '#B45309',
+        'light-on-status-waiting': '#FFFFFF',
+        'light-status-waiting-container': '#FEF3C7',
+        'light-on-status-waiting-container': '#78350F',
+        'light-status-called': '#15803D',
+        'light-on-status-called': '#FFFFFF',
+        'light-status-called-container': '#DCFCE7',
+        'light-on-status-called-container': '#14532D',
+        'light-status-done': '#475569',
+        'light-on-status-done': '#FFFFFF',
+        'light-status-done-container': '#F1F5F9',
+        'light-on-status-done-container': '#334155',
+        'light-status-cancelled': '#B91C1C',
+        'light-on-status-cancelled': '#FFFFFF',
+        'light-status-cancelled-container': '#FEE2E2',
+        'light-on-status-cancelled-container': '#7F1D1D',
+        'dark-primary': '#2DD4BF',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#ACCDC8',
+        'dark-on-secondary': '#173532',
+        'dark-secondary-container': '#283D3A',
+        'dark-on-secondary-container': '#D9E5E2',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#72361B',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1110',
+        'dark-on-background': '#E2E8E7',
+        'dark-surface': '#0B1110',
+        'dark-surface-dim': '#0B1110',
+        'dark-surface-bright': '#263330',
+        'dark-surface-container-lowest': '#080D0C',
+        'dark-surface-container-low': '#111917',
+        'dark-surface-container': '#16201E',
+        'dark-surface-container-high': '#1E2B28',
+        'dark-surface-container-highest': '#273633',
+        'dark-on-surface': '#E2E8E7',
+        'dark-surface-variant': '#2E3D3A',
+        'dark-on-surface-variant': '#B0BEBC',
+        'dark-outline': '#7A8A88',
+        'dark-outline-variant': '#2E3D3A',
+        'dark-inverse-surface': '#E2E8E7',
+        'dark-inverse-on-surface': '#181C1C',
+        'dark-inverse-primary': '#0F766E',
+        'dark-status-waiting': '#FBBF24',
+        'dark-on-status-waiting': '#451A03',
+        'dark-status-waiting-container': '#451A03',
+        'dark-on-status-waiting-container': '#FDE68A',
+        'dark-status-called': '#4ADE80',
+        'dark-on-status-called': '#052E16',
+        'dark-status-called-container': '#052E16',
+        'dark-on-status-called-container': '#BBF7D0',
+        'dark-status-done': '#94A3B8',
+        'dark-on-status-done': '#0F172A',
+        'dark-status-done-container': '#1E293B',
+        'dark-on-status-done-container': '#E2E8F0',
+        'dark-status-cancelled': '#F87171',
+        'dark-on-status-cancelled': '#450A0A',
+        'dark-status-cancelled-container': '#450A0A',
+        'dark-on-status-cancelled-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- En-tête épuré -->
+    <header class="bg-dark-surface-container/95 backdrop-blur-md px-3 pt-12 pb-3 flex items-center gap-1 sticky top-0 z-20">
+      <button type="button" aria-label="Retour au personnel" class="w-10 h-10 rounded-full flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container-high shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="min-w-0">
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">Fiche &amp; Planning</h1>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant truncate">Clinique Notre-Dame</p>
+      </div>
+    </header>
+
+    <main class="flex-1 px-5 pt-3 pb-6 flex flex-col gap-4">
+      <!-- Fiche du membre sélectionné (issu de Personnel ou Création de compte) -->
+      <section aria-label="Informations du membre" class="rounded-2xl bg-dark-surface-container p-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-full bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center font-title text-title-md shrink-0">IK</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">Dr. Issa Kaboré</h2>
+              <span class="shrink-0 px-2 py-0.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Actif</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant truncate">Médecin · Médecine générale</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant/80 truncate">i.kabore@notredame-ouaga.bf</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Onglets : Semaine type / Calendrier -->
+      <div role="tablist" aria-label="Vue du planning" class="grid grid-cols-2 p-1 rounded-xl bg-dark-surface-container">
+        <button type="button" role="tab" id="tab-weekly" aria-selected="true" class="min-h-10 rounded-lg bg-dark-surface-container-high text-dark-on-surface font-label text-label-md transition-colors">
+          Semaine type
+        </button>
+        <button type="button" role="tab" id="tab-calendar" aria-selected="false" class="min-h-10 rounded-lg text-dark-on-surface-variant font-label text-label-md transition-colors">
+          Calendrier &amp; congés
+        </button>
+      </div>
+
+      <!-- Panneau 1 : Semaine type (rythme par vacations Matin / Après-midi) -->
+      <section id="panel-weekly" role="tabpanel" aria-labelledby="tab-weekly" class="rounded-2xl bg-dark-surface-container p-4 flex flex-col gap-4">
+        <!-- Jours de consultation -->
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Jours de présence</span>
+          <div id="weekly-days" class="grid grid-cols-7 gap-1.5">
+            <button type="button" data-day="Lun" aria-pressed="true" class="day-pill min-h-10 rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Lun</button>
+            <button type="button" data-day="Mar" aria-pressed="true" class="day-pill min-h-10 rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Mar</button>
+            <button type="button" data-day="Mer" aria-pressed="true" class="day-pill min-h-10 rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Mer</button>
+            <button type="button" data-day="Jeu" aria-pressed="true" class="day-pill min-h-10 rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Jeu</button>
+            <button type="button" data-day="Ven" aria-pressed="true" class="day-pill min-h-10 rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Ven</button>
+            <button type="button" data-day="Sam" aria-pressed="false" class="day-pill min-h-10 rounded-lg bg-dark-surface-container-low text-dark-on-surface-variant font-label text-label-sm">Sam</button>
+            <button type="button" data-day="Dim" aria-pressed="false" class="day-pill min-h-10 rounded-lg bg-dark-surface-container-low text-dark-on-surface-variant font-label text-label-sm">Dim</button>
+          </div>
+        </div>
+
+        <!-- Vacations Matin & Après-midi -->
+        <div class="flex flex-col gap-2.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Séances de consultation</span>
+
+          <!-- Séance Matin -->
+          <div class="rounded-xl bg-dark-surface-container-low p-3 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">wb_sunny</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Matin</span>
+              </div>
+              <button type="button" id="toggle-am" role="switch" aria-checked="true" aria-label="Activer la séance du matin" class="w-11 h-6 rounded-full bg-dark-primary-container p-0.5 flex items-center justify-end transition-colors">
+                <span class="w-5 h-5 rounded-full bg-dark-primary shadow-sm"></span>
+              </button>
+            </div>
+            <div id="am-selects" class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <select aria-label="Début matin" class="w-full min-h-[40px] px-2.5 rounded-lg bg-dark-surface-container border border-dark-outline-variant/60 text-dark-on-surface font-body text-body-md tabular-nums">
+                <option value="07:30">07:30</option>
+                <option value="08:00" selected>08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+              </select>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">à</span>
+              <select aria-label="Fin matin" class="w-full min-h-[40px] px-2.5 rounded-lg bg-dark-surface-container border border-dark-outline-variant/60 text-dark-on-surface font-body text-body-md tabular-nums">
+                <option value="12:00">12:00</option>
+                <option value="12:30" selected>12:30</option>
+                <option value="13:00">13:00</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Séance Après-midi -->
+          <div class="rounded-xl bg-dark-surface-container-low p-3 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">wb_twilight</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Après-midi</span>
+              </div>
+              <button type="button" id="toggle-pm" role="switch" aria-checked="true" aria-label="Activer la séance de l&#39;après-midi" class="w-11 h-6 rounded-full bg-dark-primary-container p-0.5 flex items-center justify-end transition-colors">
+                <span class="w-5 h-5 rounded-full bg-dark-primary shadow-sm"></span>
+              </button>
+            </div>
+            <div id="pm-selects" class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <select aria-label="Début après-midi" class="w-full min-h-[40px] px-2.5 rounded-lg bg-dark-surface-container border border-dark-outline-variant/60 text-dark-on-surface font-body text-body-md tabular-nums">
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00" selected>15:00</option>
+                <option value="15:30">15:30</option>
+              </select>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">à</span>
+              <select aria-label="Fin après-midi" class="w-full min-h-[40px] px-2.5 rounded-lg bg-dark-surface-container border border-dark-outline-variant/60 text-dark-on-surface font-body text-body-md tabular-nums">
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30" selected>18:30</option>
+                <option value="19:00">19:00</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paramètres de consultation : Durée + Salle -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="slot-duration" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Durée / patient</label>
+            <select id="slot-duration" class="w-full min-h-[44px] px-3 rounded-xl bg-dark-surface-container-low border border-dark-outline-variant/60 text-dark-on-surface font-body text-body-md tabular-nums">
+              <option value="15">15 min</option>
+              <option value="20" selected>20 min</option>
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="doctor-room" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Salle assignée</label>
+            <select id="doctor-room" class="w-full min-h-[44px] px-3 rounded-xl bg-dark-surface-container-low border border-dark-outline-variant/60 text-dark-on-surface font-body text-body-md">
+              <option value="1" selected>Salle 1</option>
+              <option value="2">Salle 2</option>
+              <option value="3">Salle 3</option>
+              <option value="4">Salle 4</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="save-weekly-btn" class="w-full min-h-[48px] px-5 rounded-xl bg-dark-primary text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          <span>Enregistrer le planning</span>
+        </button>
+      </section>
+
+      <!-- Panneau 2 : Calendrier & congés -->
+      <section id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" class="hidden rounded-2xl bg-dark-surface-container p-4 flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <button type="button" id="prev-month-btn" aria-label="Mois précédent" class="w-10 h-10 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <span id="calendar-month-label" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface text-center">Novembre 2026</span>
+          <button type="button" id="next-month-btn" aria-label="Mois suivant" class="w-10 h-10 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-7 text-center">
+          <span class="font-label text-label-sm text-dark-on-surface-variant py-1">L</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant py-1">M</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant py-1">M</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant py-1">J</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant py-1">V</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant py-1">S</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant py-1">D</span>
+        </div>
+
+        <div id="calendar-grid" class="grid grid-cols-7 gap-y-1.5 place-items-center"></div>
+
+        <div class="rounded-xl bg-dark-surface-container-low px-3.5 py-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Date sélectionnée</p>
+            <p id="selected-date-summary" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate tabular-nums">Lun 30 nov. · 08:00</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="toggle-off-btn" class="min-h-[36px] px-3 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">
+              Absent
+            </button>
+            <button type="button" id="open-clock-btn" class="min-h-[36px] px-3.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+              <span>Heure</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav aria-label="Navigation administration" class="bg-dark-surface-container/95 backdrop-blur-md shadow-[0_-8px_24px_rgba(0,0,0,0.32)] grid grid-cols-4 sticky bottom-0 z-20 pt-2 pb-6">
+      <a href="#" class="min-h-[60px] px-1 flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm truncate max-w-full">Aperçu</span>
+      </a>
+      <a href="#" aria-current="page" class="min-h-[60px] px-1 flex flex-col items-center justify-center gap-1 text-dark-primary">
+        <span class="px-3 py-0.5 rounded-full bg-dark-primary-container text-dark-on-primary-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Personnel</span>
+      </a>
+      <a href="#" class="min-h-[60px] px-1 flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_hospital</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ma clinique</span>
+      </a>
+      <a href="#" class="min-h-[60px] px-1 flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Audit</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Modale Horloge -->
+  <div id="clock-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="clock-modal-title">
+    <div class="w-full max-w-[340px] rounded-2xl bg-dark-surface-container border border-dark-outline-variant p-6 shadow-2xl flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-10 h-10 rounded-xl bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+          </span>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Horaire exceptionnel</p>
+            <h3 id="clock-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">Lun 30 nov. 2026</h3>
+          </div>
+        </div>
+        <button type="button" id="close-clock-btn" aria-label="Fermer l&#39;horloge" class="w-10 h-10 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="mode-hour-btn" class="min-w-[76px] h-16 rounded-2xl bg-dark-primary-container text-dark-on-primary-container ring-2 ring-dark-primary/40 font-headline text-headline-lg tabular-nums flex items-center justify-center">08</button>
+          <span class="font-headline text-headline-lg text-dark-on-surface-variant">:</span>
+          <button type="button" id="mode-minute-btn" class="min-w-[76px] h-16 rounded-2xl bg-dark-surface-container-low text-dark-on-surface font-headline text-headline-lg tabular-nums flex items-center justify-center">00</button>
+        </div>
+        <div class="p-1 rounded-xl bg-dark-surface-container-low flex flex-col gap-1">
+          <button type="button" id="period-am-btn" class="min-h-[28px] px-3 rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Matin</button>
+          <button type="button" id="period-pm-btn" class="min-h-[28px] px-3 rounded-lg text-dark-on-surface-variant font-label text-label-sm">Après-midi</button>
+        </div>
+      </div>
+
+      <div class="flex justify-center py-1">
+        <div id="clock-dial" class="relative w-[228px] h-[228px] rounded-full bg-dark-surface-container-low select-none">
+          <div class="absolute inset-4 rounded-full border border-dark-outline-variant/30 pointer-events-none"></div>
+          <div class="absolute left-1/2 top-1/2 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-dark-primary z-10"></div>
+          <div id="clock-hand" class="absolute left-1/2 top-1/2 w-0.5 h-20 bg-dark-primary origin-bottom -translate-x-1/2 -translate-y-full transition-transform duration-150 z-0"></div>
+          <div id="clock-numbers" class="absolute inset-0"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" id="cancel-clock-btn" class="min-h-[44px] px-4 rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container-high font-label text-label-md">Annuler</button>
+        <button type="button" id="confirm-clock-btn" class="min-h-[44px] px-6 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const doctors = [
+        { desc: 'Médecine générale · Salle 1 · En consultation', room: '1' },
+        { desc: 'Pédiatrie · Salle 2 · Disponible', room: '2' },
+        { desc: 'Cardiologie · Salle 3 · En congé aujourd\'hui', room: '3' }
+      ];
+      const docChips = document.querySelectorAll('.doc-chip');
+      const docSpecialty = document.getElementById('doc-specialty');
+      const roomSelect = document.getElementById('doctor-room');
+
+      docChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const idx = Number(chip.getAttribute('data-doc'));
+          docChips.forEach((c) => {
+            c.setAttribute('aria-pressed', 'false');
+            c.className = 'doc-chip shrink-0 min-h-[38px] px-3.5 rounded-full bg-dark-surface-container text-dark-on-surface-variant font-label text-label-md inline-flex items-center gap-2';
+            c.firstElementChild.className = 'w-2 h-2 rounded-full bg-dark-on-surface-variant/50';
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.className = 'doc-chip shrink-0 min-h-[38px] px-3.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md inline-flex items-center gap-2';
+          chip.firstElementChild.className = 'w-2 h-2 rounded-full bg-dark-primary';
+          docSpecialty.textContent = doctors[idx].desc;
+          roomSelect.value = doctors[idx].room;
+        });
+      });
+
+      const tabWeekly = document.getElementById('tab-weekly');
+      const tabCalendar = document.getElementById('tab-calendar');
+      const panelWeekly = document.getElementById('panel-weekly');
+      const panelCalendar = document.getElementById('panel-calendar');
+
+      function setTab(mode) {
+        const isWeekly = mode === 'weekly';
+        tabWeekly.setAttribute('aria-selected', String(isWeekly));
+        tabCalendar.setAttribute('aria-selected', String(!isWeekly));
+        tabWeekly.className = isWeekly
+          ? 'min-h-[38px] rounded-lg bg-dark-surface-container-high text-dark-on-surface font-label text-label-md transition-colors'
+          : 'min-h-[38px] rounded-lg text-dark-on-surface-variant font-label text-label-md transition-colors';
+        tabCalendar.className = !isWeekly
+          ? 'min-h-[38px] rounded-lg bg-dark-surface-container-high text-dark-on-surface font-label text-label-md transition-colors'
+          : 'min-h-[38px] rounded-lg text-dark-on-surface-variant font-label text-label-md transition-colors';
+        panelWeekly.classList.toggle('hidden', !isWeekly);
+        panelWeekly.classList.toggle('flex', isWeekly);
+        panelCalendar.classList.toggle('hidden', isWeekly);
+        panelCalendar.classList.toggle('flex', !isWeekly);
+      }
+      tabWeekly.addEventListener('click', () => setTab('weekly'));
+      tabCalendar.addEventListener('click', () => setTab('calendar'));
+
+      document.querySelectorAll('.day-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const active = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!active));
+          btn.className = !active
+            ? 'day-pill min-h-[38px] rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm'
+            : 'day-pill min-h-[38px] rounded-lg bg-dark-surface-container-low text-dark-on-surface-variant font-label text-label-sm';
+        });
+      });
+
+      function bindSessionToggle(btnId, rowId) {
+        const btn = document.getElementById(btnId);
+        const row = document.getElementById(rowId);
+        btn.addEventListener('click', () => {
+          const on = btn.getAttribute('aria-checked') === 'true';
+          btn.setAttribute('aria-checked', String(!on));
+          btn.className = !on
+            ? 'w-11 h-6 rounded-full bg-dark-primary-container p-0.5 flex items-center justify-end transition-colors'
+            : 'w-11 h-6 rounded-full bg-dark-surface-container-high p-0.5 flex items-center justify-start transition-colors';
+          btn.firstElementChild.className = !on
+            ? 'w-5 h-5 rounded-full bg-dark-primary shadow-sm'
+            : 'w-5 h-5 rounded-full bg-dark-on-surface-variant shadow-sm';
+          row.classList.toggle('opacity-40', on);
+          row.classList.toggle('pointer-events-none', on);
+        });
+      }
+      bindSessionToggle('toggle-am', 'am-selects');
+      bindSessionToggle('toggle-pm', 'pm-selects');
+
+      const saveBtn = document.getElementById('save-weekly-btn');
+      saveBtn.addEventListener('click', () => {
+        saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span><span>Planning enregistré</span>';
+        setTimeout(() => {
+          saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span><span>Enregistrer le planning</span>';
+        }, 1800);
+      });
+
+      const monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+      const dayShort = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+      const monthShort = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+      let viewYear = 2026;
+      let viewMonth = 10;
+      let selectedDate = new Date(2026, 10, 30);
+      const timeByDate = { '2026-11-30': '08:00', '2026-11-11': '09:00', '2026-11-14': '10:30', '2026-11-19': 'Absent', '2026-11-23': '08:00', '2026-11-27': '15:00' };
+
+      let clockMode = 'hour';
+      let selectedHour12 = 8;
+      let selectedMinute = 0;
+      let isPM = false;
+
+      const gridEl = document.getElementById('calendar-grid');
+      const monthLabelEl = document.getElementById('calendar-month-label');
+      const summaryEl = document.getElementById('selected-date-summary');
+      const modalEl = document.getElementById('clock-modal');
+      const modalTitleEl = document.getElementById('clock-modal-title');
+      const modeHourBtn = document.getElementById('mode-hour-btn');
+      const modeMinuteBtn = document.getElementById('mode-minute-btn');
+      const periodAmBtn = document.getElementById('period-am-btn');
+      const periodPmBtn = document.getElementById('period-pm-btn');
+      const handEl = document.getElementById('clock-hand');
+      const numbersEl = document.getElementById('clock-numbers');
+
+      function dateKey(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function formatDisplayTime() {
+        const h24 = isPM ? (selectedHour12 === 12 ? 12 : selectedHour12 + 12) : (selectedHour12 === 12 ? 0 : selectedHour12);
+        return String(h24).padStart(2, '0') + ':' + String(selectedMinute).padStart(2, '0');
+      }
+
+      function updateSummary() {
+        const key = dateKey(selectedDate);
+        const timeStr = timeByDate[key] || '08:00';
+        summaryEl.textContent = `${dayShort[selectedDate.getDay()]} ${selectedDate.getDate()} ${monthShort[selectedDate.getMonth()]} · ${timeStr}`;
+      }
+
+      function renderCalendar() {
+        monthLabelEl.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+        gridEl.innerHTML = '';
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+        for (let i = 0; i < startOffset; i++) {
+          const blank = document.createElement('div');
+          blank.className = 'w-10 h-10';
+          gridEl.appendChild(blank);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const d = new Date(viewYear, viewMonth, day);
+          const isSelected = d.toDateString() === selectedDate.toDateString();
+          const val = timeByDate[dateKey(d)];
+          const isOff = val === 'Absent';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const numSpan = document.createElement('span');
+          numSpan.textContent = String(day);
+          btn.appendChild(numSpan);
+          if (val || isSelected) {
+            const dot = document.createElement('span');
+            dot.setAttribute('aria-hidden', 'true');
+            dot.className = isSelected
+              ? 'w-1 h-1 rounded-full bg-dark-on-primary-container'
+              : isOff ? 'w-1 h-1 rounded-full bg-dark-on-surface-variant' : 'w-1 h-1 rounded-full bg-dark-primary';
+            btn.appendChild(dot);
+          }
+          btn.className = isSelected
+            ? 'w-10 h-10 rounded-full bg-dark-primary-container text-dark-on-primary-container font-title text-label-md tabular-nums flex flex-col items-center justify-center'
+            : isOff
+              ? 'w-10 h-10 rounded-full text-dark-on-surface-variant/60 line-through font-label text-label-md tabular-nums flex flex-col items-center justify-center'
+              : 'w-10 h-10 rounded-full text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md tabular-nums flex flex-col items-center justify-center';
+          btn.addEventListener('click', () => {
+            selectedDate = d;
+            renderCalendar();
+            updateSummary();
+          });
+          gridEl.appendChild(btn);
+        }
+      }
+
+      function renderClockDial() {
+        const h24 = isPM ? (selectedHour12 === 12 ? 12 : selectedHour12 + 12) : (selectedHour12 === 12 ? 0 : selectedHour12);
+        modeHourBtn.textContent = String(h24).padStart(2, '0');
+        modeMinuteBtn.textContent = String(selectedMinute).padStart(2, '0');
+
+        modeHourBtn.className = clockMode === 'hour'
+          ? 'min-w-[76px] h-16 rounded-2xl bg-dark-primary-container text-dark-on-primary-container ring-2 ring-dark-primary/40 font-headline text-headline-lg tabular-nums flex items-center justify-center'
+          : 'min-w-[76px] h-16 rounded-2xl bg-dark-surface-container-low text-dark-on-surface font-headline text-headline-lg tabular-nums flex items-center justify-center';
+        modeMinuteBtn.className = clockMode === 'minute'
+          ? 'min-w-[76px] h-16 rounded-2xl bg-dark-primary-container text-dark-on-primary-container ring-2 ring-dark-primary/40 font-headline text-headline-lg tabular-nums flex items-center justify-center'
+          : 'min-w-[76px] h-16 rounded-2xl bg-dark-surface-container-low text-dark-on-surface font-headline text-headline-lg tabular-nums flex items-center justify-center';
+
+        periodAmBtn.className = !isPM
+          ? 'min-h-[28px] px-3 rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm'
+          : 'min-h-[28px] px-3 rounded-lg text-dark-on-surface-variant font-label text-label-sm';
+        periodPmBtn.className = isPM
+          ? 'min-h-[28px] px-3 rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm'
+          : 'min-h-[28px] px-3 rounded-lg text-dark-on-surface-variant font-label text-label-sm';
+
+        const angle = clockMode === 'hour' ? (selectedHour12 % 12) * 30 : selectedMinute * 6;
+        handEl.style.transform = `translate(-50%, -100%) rotate(${angle}deg)`;
+
+        numbersEl.innerHTML = '';
+        const items = clockMode === 'hour'
+          ? [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+          : [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+
+        const radius = 86;
+        const center = 114;
+
+        items.forEach((val, idx) => {
+          const rad = (idx * 30 - 90) * (Math.PI / 180);
+          const x = center + radius * Math.cos(rad);
+          const y = center + radius * Math.sin(rad);
+          const active = clockMode === 'hour' ? selectedHour12 === val : selectedMinute === val;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = clockMode === 'hour' ? String(val) : String(val).padStart(2, '0');
+          btn.style.left = `${x}px`;
+          btn.style.top = `${y}px`;
+          btn.className = active
+            ? 'absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md tabular-nums flex items-center justify-center z-10'
+            : 'absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full text-dark-on-surface hover:bg-dark-primary-container/50 font-label text-label-md tabular-nums flex items-center justify-center z-10';
+          btn.addEventListener('click', () => {
+            if (clockMode === 'hour') {
+              selectedHour12 = val;
+              clockMode = 'minute';
+            } else {
+              selectedMinute = val;
+            }
+            renderClockDial();
+          });
+          numbersEl.appendChild(btn);
+        });
+      }
+
+      function openClockForDate(d) {
+        const existing = timeByDate[dateKey(d)];
+        const timeStr = existing && existing !== 'Absent' ? existing : '08:00';
+        const [hh, mm] = timeStr.split(':').map(Number);
+        isPM = hh >= 12;
+        selectedHour12 = hh % 12 === 0 ? 12 : hh % 12;
+        selectedMinute = Math.round(mm / 5) * 5;
+        clockMode = 'hour';
+        modalTitleEl.textContent = `${dayShort[d.getDay()]} ${d.getDate()} ${monthShort[d.getMonth()]} ${d.getFullYear()}`;
+        renderClockDial();
+        modalEl.classList.remove('hidden');
+      }
+
+      document.getElementById('toggle-off-btn').addEventListener('click', () => {
+        const key = dateKey(selectedDate);
+        timeByDate[key] = timeByDate[key] === 'Absent' ? '08:00' : 'Absent';
+        updateSummary();
+        renderCalendar();
+      });
+
+      document.getElementById('prev-month-btn').addEventListener('click', () => {
+        viewMonth--;
+        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+        renderCalendar();
+      });
+      document.getElementById('next-month-btn').addEventListener('click', () => {
+        viewMonth++;
+        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+        renderCalendar();
+      });
+      document.getElementById('open-clock-btn').addEventListener('click', () => openClockForDate(selectedDate));
+      document.getElementById('close-clock-btn').addEventListener('click', () => modalEl.classList.add('hidden'));
+      document.getElementById('cancel-clock-btn').addEventListener('click', () => modalEl.classList.add('hidden'));
+      document.getElementById('confirm-clock-btn').addEventListener('click', () => {
+        timeByDate[dateKey(selectedDate)] = formatDisplayTime();
+        updateSummary();
+        renderCalendar();
+        modalEl.classList.add('hidden');
+      });
+      modeHourBtn.addEventListener('click', () => { clockMode = 'hour'; renderClockDial(); });
+      modeMinuteBtn.addEventListener('click', () => { clockMode = 'minute'; renderClockDial(); });
+      periodAmBtn.addEventListener('click', () => { isPM = false; renderClockDial(); });
+      periodPmBtn.addEventListener('click', () => { isPM = true; renderClockDial(); });
+
+      renderCalendar();
+      updateSummary();
+    })();
+  </script>
+
+
+</body></html>

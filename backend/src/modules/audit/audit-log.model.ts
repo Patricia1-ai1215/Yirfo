@@ -19,8 +19,6 @@ export const AUDIT_ACTIONS = [
   'STAFF_UPDATED',
   'PASSWORD_RESET',
   'SCHEDULE_UPDATED',
-  'STAFF_INVITATION_CREATED',
-  'STAFF_INVITATION_ACCEPTED',
   // ---- v1.6 multi-clinic (R40) ----
   'CLINIC_ONBOARDED', // self-registration (clinic-scoped entry)
   'CLINIC_CREATED', // created directly by SUPER_ADMIN (platform entry)

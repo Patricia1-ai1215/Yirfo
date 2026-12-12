@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4. Créneaux médecin (Clair) — YirfoHealthQueue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0F766E',
+        'brand-teal-dark': '#2DD4BF',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CCFBF1',
+        'light-on-primary-container': '#003733',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9E5E2',
+        'light-on-secondary-container': '#1E3532',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#370E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F7F9',
+        'light-surface-container': '#EEF2F5',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#434847',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#DCE4E2',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#2DD4BF',
+        'light-status-waiting': '#B45309',
+        'light-on-status-waiting': '#FFFFFF',
+        'light-status-waiting-container': '#FEF3C7',
+        'light-on-status-waiting-container': '#78350F',
+        'light-status-called': '#15803D',
+        'light-on-status-called': '#FFFFFF',
+        'light-status-called-container': '#DCFCE7',
+        'light-on-status-called-container': '#14532D',
+        'light-status-done': '#475569',
+        'light-on-status-done': '#FFFFFF',
+        'light-status-done-container': '#F1F5F9',
+        'light-on-status-done-container': '#334155',
+        'light-status-cancelled': '#B91C1C',
+        'light-on-status-cancelled': '#FFFFFF',
+        'light-status-cancelled-container': '#FEE2E2',
+        'light-on-status-cancelled-container': '#7F1D1D',
+        'dark-primary': '#2DD4BF',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#ACCDC8',
+        'dark-on-secondary': '#173532',
+        'dark-secondary-container': '#283D3A',
+        'dark-on-secondary-container': '#D9E5E2',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#72361B',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1110',
+        'dark-on-background': '#E2E8E7',
+        'dark-surface': '#0B1110',
+        'dark-surface-dim': '#0B1110',
+        'dark-surface-bright': '#263330',
+        'dark-surface-container-lowest': '#080D0C',
+        'dark-surface-container-low': '#111917',
+        'dark-surface-container': '#16201E',
+        'dark-surface-container-high': '#1E2B28',
+        'dark-surface-container-highest': '#273633',
+        'dark-on-surface': '#E2E8E7',
+        'dark-surface-variant': '#2E3D3A',
+        'dark-on-surface-variant': '#B0BEBC',
+        'dark-outline': '#7A8A88',
+        'dark-outline-variant': '#2E3D3A',
+        'dark-inverse-surface': '#E2E8E7',
+        'dark-inverse-on-surface': '#181C1C',
+        'dark-inverse-primary': '#0F766E',
+        'dark-status-waiting': '#FBBF24',
+        'dark-on-status-waiting': '#451A03',
+        'dark-status-waiting-container': '#451A03',
+        'dark-on-status-waiting-container': '#FDE68A',
+        'dark-status-called': '#4ADE80',
+        'dark-on-status-called': '#052E16',
+        'dark-status-called-container': '#052E16',
+        'dark-on-status-called-container': '#BBF7D0',
+        'dark-status-done': '#94A3B8',
+        'dark-on-status-done': '#0F172A',
+        'dark-status-done-container': '#1E293B',
+        'dark-on-status-done-container': '#E2E8F0',
+        'dark-status-cancelled': '#F87171',
+        'dark-on-status-cancelled': '#450A0A',
+        'dark-status-cancelled-container': '#450A0A',
+        'dark-on-status-cancelled-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/40 px-2 pt-12 pb-3 sticky top-0 z-20">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1 min-w-0 flex-1">
+          <button type="button" aria-label="Retour" class="w-12 h-12 rounded-full flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <button type="button" id="slot-doc-btn" onclick="toggleSlotDocMenu()" aria-haspopup="listbox" aria-expanded="false" class="min-w-0 flex-1 text-left flex items-center justify-between gap-2 pr-2 py-1 rounded-md hover:bg-light-surface-container">
+            <div class="min-w-0">
+              <h1 id="slot-doc-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Dr. Issa Kaboré</h1>
+              <p id="slot-doc-spec" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Médecine générale · Salle 1</p>
+            </div>
+            <span id="slot-doc-arrow" class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0 transition-transform" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </div>
+      <div id="slot-doc-menu" role="listbox" aria-label="Choisir un médecin" class="hidden mx-3 mt-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg overflow-hidden divide-y divide-light-outline-variant/60">
+        <button type="button" role="option" onclick="selectSlotDoctor(&#39;Dr. Issa Kaboré&#39;, &#39;Médecine générale · Salle 1&#39;)" class="w-full min-h-[48px] px-3.5 py-2 text-left hover:bg-light-surface-container">
+          <span class="block font-title text-label-lg text-light-on-surface truncate">Dr. Issa Kaboré</span>
+          <span class="block font-label text-label-sm text-light-on-surface-variant truncate">Médecine générale · Salle 1</span>
+        </button>
+        <button type="button" role="option" onclick="selectSlotDoctor(&#39;Dr. Mariam Zongo&#39;, &#39;Pédiatrie · Salle 2&#39;)" class="w-full min-h-[48px] px-3.5 py-2 text-left hover:bg-light-surface-container">
+          <span class="block font-title text-label-lg text-light-on-surface truncate">Dr. Mariam Zongo</span>
+          <span class="block font-label text-label-sm text-light-on-surface-variant truncate">Pédiatrie · Salle 2</span>
+        </button>
+        <button type="button" role="option" onclick="selectSlotDoctor(&#39;Dr. Salif Ouédraogo&#39;, &#39;Gynécologie · Salle 3&#39;)" class="w-full min-h-[48px] px-3.5 py-2 text-left hover:bg-light-surface-container">
+          <span class="block font-title text-label-lg text-light-on-surface truncate">Dr. Salif Ouédraogo</span>
+          <span class="block font-label text-label-sm text-light-on-surface-variant truncate">Gynécologie · Salle 3</span>
+        </button>
+        <button type="button" role="option" onclick="selectSlotDoctor(&#39;Dr. Aminata Barry&#39;, &#39;Cardiologie · Salle 4&#39;)" class="w-full min-h-[48px] px-3.5 py-2 text-left hover:bg-light-surface-container">
+          <span class="block font-title text-label-lg text-light-on-surface truncate">Dr. Aminata Barry</span>
+          <span class="block font-label text-label-sm text-light-on-surface-variant truncate">Cardiologie · Salle 4</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-5 pt-10 pb-5 flex flex-col gap-5">
+      <!-- Calendrier complet du mois avec petits points sur les dates disponibles -->
+      <section aria-label="Calendrier des rendez-vous" class="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-4 flex flex-col gap-3 shadow-sm">
+        <div class="flex items-center justify-between">
+          <button type="button" aria-label="Mois précédent" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Décembre 2026</h2>
+          <button type="button" aria-label="Mois suivant" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-7 text-center font-label text-label-sm text-light-on-surface-variant">
+          <span class="py-1">L</span><span class="py-1">M</span><span class="py-1">M</span><span class="py-1">J</span><span class="py-1">V</span><span class="py-1">S</span><span class="py-1">D</span>
+        </div>
+
+        <div id="calendar-days" class="grid grid-cols-7 gap-y-1 place-items-center">
+          <!-- Décembre 2026 commence un mardi (1 case vide lundi) -->
+          <span class="w-10 h-10"></span>
+          <button type="button" data-date="2026-12-01" onclick="selectDay(&#39;2026-12-01&#39;, &#39;Mar. 1 déc.&#39;, &#39;Mardi 1 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>1</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-02" onclick="selectDay(&#39;2026-12-02&#39;, &#39;Mer. 2 déc.&#39;, &#39;Mercredi 2 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>2</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-03" onclick="selectDay(&#39;2026-12-03&#39;, &#39;Jeu. 3 déc.&#39;, &#39;Jeudi 3 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>3</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-04" onclick="selectDay(&#39;2026-12-04&#39;, &#39;Ven. 4 déc.&#39;, &#39;Vendredi 4 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>4</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" disabled class="w-10 h-10 rounded-full text-light-on-surface-variant/80 flex items-center justify-center font-label text-label-md tabular-nums cursor-not-allowed">5</button>
+          <button type="button" disabled class="w-10 h-10 rounded-full text-light-on-surface-variant/80 flex items-center justify-center font-label text-label-md tabular-nums cursor-not-allowed">6</button>
+
+          <button type="button" data-date="2026-12-07" onclick="selectDay(&#39;2026-12-07&#39;, &#39;Lun. 7 déc.&#39;, &#39;Lundi 7 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>7</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-08" onclick="selectDay(&#39;2026-12-08&#39;, &#39;Mar. 8 déc.&#39;, &#39;Mardi 8 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full bg-light-primary text-light-on-primary shadow-sm flex flex-col items-center justify-center gap-0.5 font-title text-label-md tabular-nums"><span>8</span><span class="w-1.5 h-1.5 rounded-full bg-light-on-primary"></span></button>
+          <button type="button" disabled class="w-10 h-10 rounded-full text-light-on-surface-variant/80 flex items-center justify-center font-label text-label-md tabular-nums cursor-not-allowed">9</button>
+          <button type="button" data-date="2026-12-10" onclick="selectDay(&#39;2026-12-10&#39;, &#39;Jeu. 10 déc.&#39;, &#39;Jeudi 10 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>10</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-11" onclick="selectDay(&#39;2026-12-11&#39;, &#39;Ven. 11 déc.&#39;, &#39;Vendredi 11 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>11</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" disabled class="w-10 h-10 rounded-full text-light-on-surface-variant/80 flex items-center justify-center font-label text-label-md tabular-nums cursor-not-allowed">12</button>
+          <button type="button" disabled class="w-10 h-10 rounded-full text-light-on-surface-variant/80 flex items-center justify-center font-label text-label-md tabular-nums cursor-not-allowed">13</button>
+
+          <button type="button" data-date="2026-12-14" onclick="selectDay(&#39;2026-12-14&#39;, &#39;Lun. 14 déc.&#39;, &#39;Lundi 14 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>14</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-15" onclick="selectDay(&#39;2026-12-15&#39;, &#39;Mar. 15 déc.&#39;, &#39;Mardi 15 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>15</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-16" onclick="selectDay(&#39;2026-12-16&#39;, &#39;Mer. 16 déc.&#39;, &#39;Mercredi 16 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>16</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-17" onclick="selectDay(&#39;2026-12-17&#39;, &#39;Jeu. 17 déc.&#39;, &#39;Jeudi 17 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>17</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-18" onclick="selectDay(&#39;2026-12-18&#39;, &#39;Ven. 18 déc.&#39;, &#39;Vendredi 18 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>18</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" disabled class="w-10 h-10 rounded-full text-light-on-surface-variant/80 flex items-center justify-center font-label text-label-md tabular-nums cursor-not-allowed">19</button>
+          <button type="button" disabled class="w-10 h-10 rounded-full text-light-on-surface-variant/80 flex items-center justify-center font-label text-label-md tabular-nums cursor-not-allowed">20</button>
+
+          <button type="button" data-date="2026-12-21" onclick="selectDay(&#39;2026-12-21&#39;, &#39;Lun. 21 déc.&#39;, &#39;Lundi 21 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>21</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-22" onclick="selectDay(&#39;2026-12-22&#39;, &#39;Mar. 22 déc.&#39;, &#39;Mardi 22 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>22</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-23" onclick="selectDay(&#39;2026-12-23&#39;, &#39;Mer. 23 déc.&#39;, &#39;Mercredi 23 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>23</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-24" onclick="selectDay(&#39;2026-12-24&#39;, &#39;Jeu. 24 déc.&#39;, &#39;Jeudi 24 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>24</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" disabled class="w-10 h-10 rounded-full text-light-on-surface-variant/80 flex items-center justify-center font-label text-label-md tabular-nums cursor-not-allowed">25</button>
+          <button type="button" disabled class="w-10 h-10 rounded-full text-light-on-surface-variant/80 flex items-center justify-center font-label text-label-md tabular-nums cursor-not-allowed">26</button>
+          <button type="button" disabled class="w-10 h-10 rounded-full text-light-on-surface-variant/80 flex items-center justify-center font-label text-label-md tabular-nums cursor-not-allowed">27</button>
+
+          <button type="button" data-date="2026-12-28" onclick="selectDay(&#39;2026-12-28&#39;, &#39;Lun. 28 déc.&#39;, &#39;Lundi 28 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>28</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-29" onclick="selectDay(&#39;2026-12-29&#39;, &#39;Mar. 29 déc.&#39;, &#39;Mardi 29 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>29</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" data-date="2026-12-30" onclick="selectDay(&#39;2026-12-30&#39;, &#39;Mer. 30 déc.&#39;, &#39;Mercredi 30 déc. 2026&#39;)" class="cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums"><span>30</span><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" disabled class="w-10 h-10 rounded-full text-light-on-surface-variant/80 flex items-center justify-center font-label text-label-md tabular-nums cursor-not-allowed">31</button>
+        </div>
+
+        <div class="pt-2 border-t border-light-outline-variant/40 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Jours ouverts (08:00 – 18:00)</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Touchez pour choisir l&#39;heure</span>
+        </div>
+      </section>
+
+      <!-- Résumé date & heure choisies (ouvre la montre) -->
+      <section aria-label="Heure du rendez-vous" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-4 flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+          </div>
+          <div class="min-w-0">
+            <p id="selected-date-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Mardi 8 déc. 2026</p>
+            <p id="selected-time-label" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">09:30</p>
+          </div>
+        </div>
+        <button type="button" onclick="openPatientClock()" class="shrink-0 min-h-[44px] px-4 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-md inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+          <span>Montre</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Barre inférieure -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant/50 px-5 pt-4 pb-6">
+      <button type="button" class="w-full min-h-[56px] px-6 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg inline-flex items-center justify-center shadow-sm">
+        <span id="cta-slot-label" data-design-text-token="label-lg">Réserver · Mar. 8 déc. à 09:30</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    var currentShortDate = 'Mar. 8 déc.';
+    var currentTime = '09:30';
+
+    function toggleSlotDocMenu() {
+      var menu = document.getElementById('slot-doc-menu');
+      var btn = document.getElementById('slot-doc-btn');
+      var arrow = document.getElementById('slot-doc-arrow');
+      var isOpen = !menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      arrow.style.transform = isOpen ? '' : 'rotate(180deg)';
+    }
+
+    function selectSlotDoctor(name, spec) {
+      document.getElementById('slot-doc-name').textContent = name;
+      document.getElementById('slot-doc-spec').textContent = spec;
+      toggleSlotDocMenu();
+    }
+
+    function selectDay(dateKey, shortLabel, fullLabel) {
+      currentShortDate = shortLabel;
+      document.getElementById('selected-date-label').textContent = fullLabel;
+      document.querySelectorAll('.cal-day').forEach(function (btn) {
+        var active = btn.getAttribute('data-date') === dateKey;
+        btn.className = active
+          ? 'cal-day w-10 h-10 rounded-full bg-light-primary text-light-on-primary shadow-sm flex flex-col items-center justify-center gap-0.5 font-title text-label-md tabular-nums'
+          : 'cal-day w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums';
+        var dot = btn.querySelectorAll('span')[1];
+        if (dot) {
+          dot.className = active ? 'w-1.5 h-1.5 rounded-full bg-light-on-primary' : 'w-1.5 h-1.5 rounded-full bg-light-primary';
+        }
+      });
+      updateCta();
+      openPatientClock();
+    }
+
+    function updateCta() {
+      document.getElementById('selected-time-label').textContent = currentTime;
+      document.getElementById('cta-slot-label').textContent = 'Réserver · ' + currentShortDate + ' à ' + currentTime;
+    }
+
+    var pClockMode = 'hour';
+    var pHour24 = 9;
+    var pMinute = 30;
+    var pAllowedHours = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+
+    function openPatientClock() {
+      var parts = currentTime.split(':').map(Number);
+      var hh = parts[0] || 9;
+      var mm = parts[1] || 30;
+      pHour24 = Math.min(18, Math.max(8, hh));
+      pMinute = pHour24 === 18 ? 0 : Math.round(mm / 5) * 5;
+      pClockMode = 'hour';
+      document.getElementById('p-clock-title').textContent = document.getElementById('selected-date-label').textContent;
+      renderPatientClock();
+      document.getElementById('p-clock-modal').classList.remove('hidden');
+    }
+
+    function closePatientClock() {
+      document.getElementById('p-clock-modal').classList.add('hidden');
+    }
+
+    function confirmPatientClock() {
+      currentTime = String(pHour24).padStart(2, '0') + ':' + String(pMinute).padStart(2, '0');
+      updateCta();
+      closePatientClock();
+    }
+
+    function renderPatientClock() {
+      var hBtn = document.getElementById('p-mode-hour');
+      var mBtn = document.getElementById('p-mode-min');
+      hBtn.textContent = String(pHour24).padStart(2, '0');
+      mBtn.textContent = String(pMinute).padStart(2, '0');
+
+      hBtn.className = pClockMode === 'hour'
+        ? 'min-w-[76px] h-16 rounded-2xl bg-light-primary-container text-light-on-primary-container ring-2 ring-light-primary/30 font-headline text-headline-lg tabular-nums flex items-center justify-center'
+        : 'min-w-[76px] h-16 rounded-2xl bg-light-surface-container text-light-on-surface font-headline text-headline-lg tabular-nums flex items-center justify-center';
+      mBtn.className = pClockMode === 'minute'
+        ? 'min-w-[76px] h-16 rounded-2xl bg-light-primary-container text-light-on-primary-container ring-2 ring-light-primary/30 font-headline text-headline-lg tabular-nums flex items-center justify-center'
+        : 'min-w-[76px] h-16 rounded-2xl bg-light-surface-container text-light-on-surface font-headline text-headline-lg tabular-nums flex items-center justify-center';
+
+      var hourIdx = pAllowedHours.indexOf(pHour24);
+      var angle = pClockMode === 'hour' ? (hourIdx >= 0 ? hourIdx : 0) * (360 / pAllowedHours.length) : pMinute * 6;
+      document.getElementById('p-clock-hand').style.transform = 'translate(-50%, -100%) rotate(' + angle + 'deg)';
+
+      var container = document.getElementById('p-clock-numbers');
+      container.innerHTML = '';
+      var items = pClockMode === 'hour' ? pAllowedHours : (pHour24 === 18 ? [0] : [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]);
+      var stepDeg = 360 / items.length;
+      items.forEach(function (val, idx) {
+        var rad = (idx * stepDeg - 90) * (Math.PI / 180);
+        var x = 114 + 86 * Math.cos(rad);
+        var y = 114 + 86 * Math.sin(rad);
+        var active = pClockMode === 'hour' ? pHour24 === val : pMinute === val;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = pClockMode === 'hour' ? String(val).padStart(2, '0') + 'h' : String(val).padStart(2, '0');
+        b.style.left = x + 'px';
+        b.style.top = y + 'px';
+        b.className = active
+          ? 'absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-light-primary text-light-on-primary shadow-sm font-label text-label-sm tabular-nums flex items-center justify-center z-10'
+          : 'absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full text-light-on-surface hover:bg-light-primary-container/50 font-label text-label-sm tabular-nums flex items-center justify-center z-10';
+        b.onclick = function () {
+          if (pClockMode === 'hour') {
+            pHour24 = val;
+            if (pHour24 === 18) pMinute = 0;
+            pClockMode = 'minute';
+          } else {
+            pMinute = val;
+          }
+          renderPatientClock();
+        };
+        container.appendChild(b);
+      });
+    }
+  </script>
+
+  <!-- Modale Horloge (limitée aux horaires définis par l'admin : 08:00 – 18:00) -->
+  <div id="p-clock-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="p-clock-title">
+    <div class="w-full max-w-[340px] rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-6 shadow-2xl flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-10 h-10 rounded-xl bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+          </span>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Heure du rendez-vous</p>
+            <h3 id="p-clock-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Mardi 8 déc. 2026</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closePatientClock()" aria-label="Fermer l&#39;horloge" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="p-mode-hour" onclick="pClockMode=&#39;hour&#39;;renderPatientClock();" class="min-w-[76px] h-16 rounded-2xl bg-light-primary-container text-light-on-primary-container ring-2 ring-light-primary/30 font-headline text-headline-lg tabular-nums flex items-center justify-center">09</button>
+          <span class="font-headline text-headline-lg text-light-on-surface-variant">:</span>
+          <button type="button" id="p-mode-min" onclick="pClockMode=&#39;minute&#39;;renderPatientClock();" class="min-w-[76px] h-16 rounded-2xl bg-light-surface-container text-light-on-surface font-headline text-headline-lg tabular-nums flex items-center justify-center">30</button>
+        </div>
+        <div class="px-3 py-2 rounded-xl bg-light-surface-container text-right">
+          <span class="block font-label text-label-sm text-light-on-surface-variant">Ouverture</span>
+          <span class="font-title text-label-md text-light-primary tabular-nums">08h – 18h</span>
+        </div>
+      </div>
+      <div class="flex justify-center py-1">
+        <div class="relative w-[228px] h-[228px] rounded-full bg-light-surface-container select-none">
+          <div class="absolute inset-4 rounded-full border border-light-outline-variant/20 pointer-events-none"></div>
+          <div class="absolute left-1/2 top-1/2 w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-light-primary z-10"></div>
+          <div id="p-clock-hand" class="absolute left-1/2 top-1/2 w-0.5 h-20 bg-light-primary origin-bottom -translate-x-1/2 -translate-y-full transition-transform duration-150 z-0"></div>
+          <div id="p-clock-numbers" class="absolute inset-0"></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closePatientClock()" class="min-h-[44px] px-4 rounded-full text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">Annuler</button>
+        <button type="button" onclick="confirmPatientClock()" class="min-h-[44px] px-6 rounded-full bg-light-primary text-light-on-primary shadow-sm font-label text-label-md">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

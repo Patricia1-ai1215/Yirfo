@@ -1,5 +1,5 @@
 /**
- * OpenAPI 3.0.3 contract of the YirfoHqueue API — served by Swagger UI
+ * OpenAPI 3.0.3 contract of the YirfoHealthQueue API — served by Swagger UI
  * at /api/docs (browsable, try-it-out) and machine-readable at /api/openapi.json.
  *
  * The docs test asserts that EVERY backend route appears here, so this file
@@ -74,9 +74,9 @@ const idParam = (name: string, description: string): SchemaObj => ({
 export const openApiSpec: Record<string, unknown> = {
   openapi: '3.0.3',
   info: {
-    title: 'YirfoHqueue API',
+    title: 'YirfoHealthQueue API',
     version: VERSION,
-    description: `Backend of **YirfoHqueue** — clinic appointments & live queue tracking for Ouagadougou, Burkina Faso (T4, module "Développement mobile").
+    description: `Backend of **YirfoHealthQueue** — clinic appointments & live queue tracking for Ouagadougou, Burkina Faso (T4, module "Développement mobile").
 
 **Conventions**
 - All routes live under \`/api/v1\` except \`/health\`.
@@ -89,20 +89,20 @@ export const openApiSpec: Record<string, unknown> = {
 - \`GET /api/v1/tickets/me/stream\` (patient) → \`event: position\` with the patient's own position only.
 - \`GET /api/v1/clinics/:id/queue/stream\` (receptionist) → \`event: queue\` with full queue snapshots.
 
-**Try it out**: log in via \`POST /api/v1/auth/login\` (demo account \`patient@yirfo.bf\` / \`Patient#2026\`), copy the \`accessToken\`, click **Authorize** (top right) and paste it. Temporary passwords expire after 72 hours; while \`mustChangePassword: true\`, only \`GET /auth/me\`, \`POST /auth/logout\`, and \`POST /auth/change-password\` are available.`,
+**Try it out**: log in via \`POST /api/v1/auth/login\` (demo account \`patient@yirfo.bf\` / \`Patient#2026\`), copy the \`accessToken\`, click **Authorize** (top right) and paste it. The temporary-password flow is \`mustChangePassword: true\` on admin-created accounts.`,
   },
   servers: [{ url: '/', description: 'Current host — http://localhost:3000 in dev, the deployed URL in production' }],
   tags: [
     { name: 'Health', description: 'Uptime probe for load balancers and monitoring.' },
     { name: 'Auth', description: 'Register (PATIENT only), login, refresh rotation, logout, profile, password flows, lockout (cahier 23.1).' },
-    { name: 'Clinics', description: 'Clinic discovery + server-computed free slots (US03, R7), and accepting clinic-issued staff invitations.' },
+    { name: 'Clinics', description: 'Clinic discovery + server-computed free slots (US03, R7).' },
     { name: 'Appointments', description: 'Booking on the slot grid (R6/R7), cancellation, patient list, doctor status, single-use check-in QR (R14).' },
     { name: 'Queue — patient', description: 'Take a ticket (R8), live position & estimated wait, SSE position stream, cancel (US09).' },
     { name: 'Reception', description: 'Desk walk-ins (R10), queue list, atomic call-next (R3), done/absent/recall/revert (R11), pause (R12), check-ins (US14), stats, audit trail (R13), display token (R15).' },
     { name: 'Display', description: 'Waiting-room TV: called numbers only, never a name (R15). Uses a dedicated display token.' },
     { name: 'Doctors', description: 'Doctor day list (US15), bulk status + undo (R22–R24), history ≤ 90 days (R25). R9 scoping throughout.' },
     { name: 'Patient history', description: 'US10 — visits of the connected patient, no medical data.' },
-    { name: 'Admin', description: 'Staff accounts (R16–R19), secure one-time staff invitations, MY clinic (R31: /me, code immuable R33), doctors, schedules, audit journal (R21), stats, clinic images (R26–R29, S3-gated), ownership transfer (R36).' },
+    { name: 'Admin', description: 'Staff accounts (R16–R19), MY clinic (R31: /me, code immuable R33), doctors, schedules, audit journal (R21), stats, clinic images (R26–R29, S3-gated), ownership transfer (R36).' },
     { name: 'Onboarding', description: 'v1.6 — public clinic self-registration in one transaction (R32): clinic + owner admin + short code (R33). Rate-limited 5/hour/IP.' },
     { name: 'Platform', description: 'v1.6 — SUPER_ADMIN space (section 27.4, R38): clinic validation, suspension, reactivation, direct creation, platform journal (R40). Never exposes patient data.' },
   ],
@@ -183,18 +183,6 @@ export const openApiSpec: Record<string, unknown> = {
         security: USER,
         responses: { 200: ok(obj({ user: ref('User') }, ['user'])), 401: resp('Unauthorized') },
       },
-      patch: {
-        tags: ['Auth'],
-        summary: 'Update the connected user profile',
-        description: 'Updates the display name and optional phone number. Email, role, clinic, and account status are not client-editable. Doctor profile names are synchronized atomically.',
-        security: USER,
-        requestBody: body('UpdateMyProfileInput'),
-        responses: {
-          200: ok(obj({ user: ref('User') }, ['user'])),
-          401: resp('Unauthorized'),
-          422: resp('ValidationError'),
-        },
-      },
     },
     '/api/v1/auth/change-password': {
       post: {
@@ -253,16 +241,6 @@ export const openApiSpec: Record<string, unknown> = {
         security: USER,
         parameters: [{ name: 'code', in: 'path', required: true, schema: { type: 'string', minLength: 4, maxLength: 12, pattern: '^[A-Za-z0-9][A-Za-z0-9\\s-]*$' } }],
         responses: { 200: ok(dataOf('Clinic')), 401: resp('Unauthorized'), 404: resp('NotFound'), 422: resp('ValidationError') },
-      },
-    },
-    '/api/v1/clinics/staff-invitations/accept': {
-      post: {
-        tags: ['Clinics'],
-        summary: 'Accept an invitation and attach the patient account to a clinic as staff',
-        description: 'PATIENT only. The invitation is single-use, tied to the invited email, expires after seven days, and grants only the role and clinic selected by an ADMIN. DOCTOR invitations also create the doctor profile in the same transaction.',
-        security: USER,
-        requestBody: body('AcceptStaffInvitationInput'),
-        responses: { 200: ok(dataOf('StaffInvitationAccepted')), 401: resp('Unauthorized'), 403: resp('Forbidden'), 404: resp('NotFound'), 409: resp('Conflict'), 422: resp('ValidationError') },
       },
     },
     '/api/v1/clinics/{id}': {
@@ -683,16 +661,6 @@ export const openApiSpec: Record<string, unknown> = {
         security: USER,
         requestBody: body('CreateStaffInput'),
         responses: { 201: created(dataOf('CreateStaffResult')), 401: resp('Unauthorized'), 403: resp('Forbidden'), 409: resp('Conflict'), 422: resp('ValidationError') },
-      },
-    },
-    '/api/v1/admin/staff-invitations': {
-      post: {
-        tags: ['Admin'],
-        summary: 'Create a single-use staff invitation for MY clinic',
-        description: 'ADMIN only. Only RECEPTIONIST and DOCTOR can be invited. The raw 256-bit claim token is returned once; share it only with the invited person. Reissuing for the same email revokes its previous pending invitation. The token expires after seven days.',
-        security: USER,
-        requestBody: body('CreateStaffInvitationInput'),
-        responses: { 201: created(dataOf('StaffInvitation')), 401: resp('Unauthorized'), 403: resp('Forbidden'), 409: resp('Conflict'), 422: resp('ValidationError') },
       },
     },
     '/api/v1/admin/users/{id}': {

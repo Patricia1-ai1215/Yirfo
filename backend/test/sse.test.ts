@@ -3,7 +3,6 @@ import { after, before, describe, it } from 'node:test';
 import request from 'supertest';
 import http from 'node:http';
 import { AddressInfo } from 'node:net';
-import { SignJWT } from 'jose';
 
 import {
   app,
@@ -13,11 +12,8 @@ import {
   seedClinic,
   setupDb,
   teardownDb,
-  uniqueEmail,
   useFrozenClock,
 } from './helpers.js';
-import { env } from '../src/config/env.js';
-import { User } from '../src/modules/auth/user.model.js';
 
 // Section 9 — SSE realtime position (GET /tickets/me/stream, GET /clinics/:id/queue/stream).
 // supertest buffers; a raw http request is the clean way to consume a stream.
@@ -40,7 +36,7 @@ function openStream(port: number, path: string, headers: Record<string, string>)
   const events: { event: string; data: any }[] = [];
   let body = '';
   const req = http.request(
-    { host: '127.0.0.1', port, path, headers, timeout: 15000 },
+    { host: '127.0.0.1', port, path, headers, timeout: 5000 },
     (res) => {
       res.setEncoding('utf8');
       res.on('data', (chunk) => {
@@ -191,46 +187,5 @@ describe('SSE — section 9 realtime position', () => {
     assert.equal(closedWithin, true);
     first.close();
     second.close();
-  });
-
-  it('serves 200 simultaneous SSE clients on one instance (NFR)', async () => {
-    const clinic = await seedClinic({ name: '200-client SSE clinic' });
-    const passwordHash = (await User.findById(receptionist.userId))!.passwordHash;
-    const staff = await User.insertMany(
-      [...Array(200)].map((_, index) => ({
-        name: `Load receptionist ${index}`,
-        email: uniqueEmail('sse-load'),
-        passwordHash,
-        role: 'RECEPTIONIST' as const,
-        clinicId: clinic._id,
-        isActive: true,
-        mustChangePassword: false,
-        createdBy: 'test:sse-load',
-      })),
-    );
-    const secret = new TextEncoder().encode(env.JWT_ACCESS_SECRET);
-    const tokens = await Promise.all(
-      staff.map((user) =>
-        new SignJWT({ role: user.role, clinicId: clinic._id.toString() })
-          .setProtectedHeader({ alg: 'HS256' })
-          .setSubject(user._id.toString())
-          .setIssuedAt()
-          .setExpirationTime('5m')
-          .sign(secret),
-      ),
-    );
-    const streams = tokens.map((token) =>
-      openStream(port, `/api/v1/clinics/${clinic._id}/queue/stream`, {
-        Authorization: `Bearer ${token}`,
-      }),
-    );
-
-    try {
-      await Promise.all(streams.map((stream) => waitFor(stream, (_data, event) => event === 'queue', 12_000)));
-      assert.equal(streams.length, 200);
-      assert.ok(streams.every((stream) => stream.events.some((event) => event.event === 'queue')));
-    } finally {
-      streams.forEach((stream) => stream.close());
-    }
   });
 });

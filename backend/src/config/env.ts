@@ -37,64 +37,13 @@ const envSchema = z.object({
   // v1.6 R32 — clinic self-registrations per hour per IP.
   RATE_LIMIT_ONBOARDING_MAX: z.coerce.number().int().positive().default(5),
 
-  // Section 26 — clinic images. Required by the production refinement below.
+  // Section 26 — clinic images (optional: the feature answers 503 when absent).
   S3_ENDPOINT: optionalUrl,
   S3_REGION: z.string().optional(),
   S3_BUCKET: z.string().optional(),
   S3_ACCESS_KEY_ID: z.string().optional(),
   S3_SECRET_ACCESS_KEY: z.string().optional(),
   S3_PUBLIC_BASE_URL: optionalUrl,
-}).superRefine((value, context) => {
-  if (value.NODE_ENV !== 'production') return;
-
-  if (!value.MONGODB_URI.startsWith('mongodb+srv://')) {
-    context.addIssue({
-      code: 'custom',
-      path: ['MONGODB_URI'],
-      message: 'Production must use the MongoDB Atlas SRV connection string',
-    });
-  }
-
-  if (!value.S3_ENDPOINT?.startsWith('https://')) {
-    context.addIssue({
-      code: 'custom',
-      path: ['S3_ENDPOINT'],
-      message: 'Production object storage must use HTTPS',
-    });
-  }
-  if (!value.S3_PUBLIC_BASE_URL?.startsWith('https://')) {
-    context.addIssue({
-      code: 'custom',
-      path: ['S3_PUBLIC_BASE_URL'],
-      message: 'Production image URLs must use HTTPS',
-    });
-  }
-
-  const storageSettings: (keyof typeof value)[] = [
-    'S3_ENDPOINT',
-    'S3_BUCKET',
-    'S3_ACCESS_KEY_ID',
-    'S3_SECRET_ACCESS_KEY',
-    'S3_PUBLIC_BASE_URL',
-  ];
-  for (const setting of storageSettings) {
-    if (!value[setting]) {
-      context.addIssue({
-        code: 'custom',
-        path: [setting],
-        message: 'Required in production for clinic image storage',
-      });
-    }
-  }
-
-  const origins = value.CORS_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean);
-  if (origins.length === 0 || origins.some((origin) => !origin.startsWith('https://'))) {
-    context.addIssue({
-      code: 'custom',
-      path: ['CORS_ORIGINS'],
-      message: 'Production browser origins must be explicitly configured with HTTPS',
-    });
-  }
 });
 
 const parsed = envSchema.safeParse(process.env);

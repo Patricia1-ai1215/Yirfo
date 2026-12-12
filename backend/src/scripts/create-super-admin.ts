@@ -5,7 +5,6 @@ import { connectDb, disconnectDb } from '../config/db.js';
 import { env } from '../config/env.js';
 import { logger } from '../shared/logger.js';
 import { User } from '../modules/auth/user.model.js';
-import { temporaryPasswordExpiry } from '../modules/auth/temporary-password.js';
 
 // R20/R39 — the SUPER_ADMIN exists only through this script (or the seed).
 // No API route can ever produce this role: the platform owner is bootstrapped
@@ -39,7 +38,6 @@ async function main(): Promise<void> {
     role: 'SUPER_ADMIN',
     clinicId: null,
     mustChangePassword: true,
-    temporaryPasswordExpiresAt: temporaryPasswordExpiry(),
     createdBy: 'script:create-super-admin',
   });
 

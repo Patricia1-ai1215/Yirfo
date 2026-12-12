@@ -30,13 +30,6 @@ export const loginSchema = z.object({
   }),
 });
 
-export const updateMyProfileSchema = z.object({
-  body: z.object({
-    name: z.string().trim().min(2, 'Name must be at least 2 characters').max(60),
-    phone: z.union([z.string().trim().min(8).max(20), z.null()]).optional(),
-  }),
-});
-
 export const refreshSchema = z.object({
   body: z.object({
     refreshToken: z.string().min(20),

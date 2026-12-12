@@ -8,7 +8,6 @@ import { AppError, ErrorCode } from '../../shared/errors.js';
 import { RefreshToken, type IRefreshToken } from './refresh-token.model.js';
 import { User, STAFF_ROLES, type IUser } from './user.model.js';
 import { Clinic } from '../clinics/clinic.model.js';
-import { isTemporaryPasswordExpired } from './temporary-password.js';
 
 const accessSecret = new TextEncoder().encode(env.JWT_ACCESS_SECRET);
 const REFRESH_BYTES = 48;
@@ -86,24 +85,13 @@ export async function rotateSession(rawRefresh: string): Promise<SessionTokens> 
     throw AppError.unauthorized('Refresh token expired', ErrorCode.INVALID_REFRESH);
   }
 
-  const user = await User.findById(stored.userId).select('+temporaryPasswordExpiresAt');
+  const user = await User.findById(stored.userId);
   if (!user || !user.isActive) {
     await RefreshToken.updateMany(
       { familyId: stored.familyId, revokedAt: null },
       { $set: { revokedAt: new Date() } },
     );
     throw AppError.unauthorized('Session no longer valid', ErrorCode.ACCOUNT_DISABLED);
-  }
-
-  if (user.mustChangePassword) {
-    const expired = isTemporaryPasswordExpired(user);
-    throw new AppError(
-      403,
-      expired ? ErrorCode.TEMPORARY_PASSWORD_EXPIRED : ErrorCode.PASSWORD_CHANGE_REQUIRED,
-      expired
-        ? 'The temporary password has expired — contact your clinic administrator'
-        : 'Change the temporary password before renewing this session',
-    );
   }
 
   // v1.6 R35 — the clinic status is re-read at refresh too: a suspended

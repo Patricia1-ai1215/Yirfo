@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 
 import * as authService from './auth.service.js';
-import type { LoginInput, RegisterInput, ChangePasswordInput, UpdateMyProfileInput } from './auth.service.js';
+import type { LoginInput, RegisterInput, ChangePasswordInput } from './auth.service.js';
 import { rotateSession } from './token.service.js';
 import * as passwordReset from './password-reset.service.js';
 
@@ -34,11 +34,6 @@ export async function logout(req: Request, res: Response): Promise<void> {
 
 export async function me(req: Request, res: Response): Promise<void> {
   res.json({ user: await authService.me(req.user!.id) });
-}
-
-export async function updateMe(req: Request, res: Response): Promise<void> {
-  const body = res.locals.validated!.body as unknown as UpdateMyProfileInput;
-  res.json({ user: await authService.updateMe(req.user!.id, body) });
 }
 
 export async function changePassword(req: Request, res: Response): Promise<void> {

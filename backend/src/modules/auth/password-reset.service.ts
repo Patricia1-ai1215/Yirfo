@@ -42,7 +42,6 @@ export async function resetPassword(token: string, newPassword: string): Promise
 
   user.passwordHash = await argon2.hash(newPassword, { type: argon2.argon2id });
   user.mustChangePassword = false;
-  user.temporaryPasswordExpiresAt = null;
   user.failedLogins = 0;
   user.lockedUntil = null;
   await user.save();

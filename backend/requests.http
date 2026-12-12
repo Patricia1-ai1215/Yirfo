@@ -1,4 +1,4 @@
-### YirfoHqueue API — every endpoint (VS Code "REST Client" or Bruno)
+### YirfoHealthQueue API — every endpoint (VS Code "REST Client" or Bruno)
 ### 1. Start: docker compose up -d mongo && npm run seed && npm run dev
 ### 2. Run "Login as..." requests, then use "Update access token" to set @access.
 

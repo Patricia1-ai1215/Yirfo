@@ -17,7 +17,6 @@ import {
   useFrozenClock,
 } from './helpers.js';
 import { setClock } from '../src/shared/clock.js';
-import { Appointment } from '../src/modules/appointments/appointment.model.js';
 
 // Slots + appointments (cahier US03–US05, rules R6, R7 + section 4.2).
 // The clock is frozen on Monday 2026-12-07 09:30 Ouagadougou time.
@@ -188,34 +187,6 @@ describe('R6 — a slot is booked exactly once (20 concurrent → 1×201, 19×40
     const conflicts = results.filter((r) => r.status === 409 && r.body.error.code === 'SLOT_TAKEN');
     assert.equal(created.length, 1);
     assert.equal(conflicts.length, 19);
-  });
-});
-
-describe('API6 — concurrent bookings cannot exceed the patient limit', () => {
-  before(setupDb);
-  after(teardownDb);
-  useFrozenClock();
-
-  it('serializes simultaneous bookings and leaves exactly 20 active appointments', async () => {
-    const clinic = await seedClinic({ name: 'API6 concurrent booking clinic' });
-    const doctorId = (await seedDoctor(clinic._id.toString()))._id.toString();
-    const patient = await makePatient();
-    const starts = [...Array(21)].map((_, index) => {
-      const total = 10 * 60 + index * 20;
-      return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
-    });
-
-    const results = await Promise.all(
-      starts.map((startTime) => bookSlot(patient.accessToken, doctorId, MONDAY, startTime)),
-    );
-    const created = results.filter((result) => result.status === 201);
-    const limited = results.filter(
-      (result) => result.status === 409 && result.body.error.code === 'APPOINTMENT_LIMIT',
-    );
-
-    assert.equal(created.length, 20);
-    assert.equal(limited.length, 1);
-    assert.equal(await Appointment.countDocuments({ patientId: patient.userId, status: 'BOOKED' }), 20);
   });
 });
 

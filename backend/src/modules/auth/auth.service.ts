@@ -1,13 +1,11 @@
 import argon2 from 'argon2';
-import mongoose, { type HydratedDocument } from 'mongoose';
+import type { HydratedDocument } from 'mongoose';
 
 import { AppError, ErrorCode } from '../../shared/errors.js';
 import type { IUser } from './user.model.js';
 import { User, STAFF_ROLES } from './user.model.js';
 import { RefreshToken } from './refresh-token.model.js';
 import { Clinic } from '../clinics/clinic.model.js';
-import { Doctor } from '../doctors/doctor.model.js';
-import { isTemporaryPasswordExpired } from './temporary-password.js';
 import {
   hashToken,
   issueSession,
@@ -30,7 +28,6 @@ function toUserDTO(user: HydratedDocument<IUser>) {
     clinicId: user.clinicId?.toString() ?? null,
     doctorId: user.doctorId?.toString() ?? null,
     phone: user.phone ?? null,
-    isOwner: user.isOwner === true,
     mustChangePassword: user.mustChangePassword,
     createdAt: user.createdAt,
   };
@@ -69,11 +66,6 @@ export interface LoginInput {
   password: string;
 }
 
-export interface UpdateMyProfileInput {
-  name: string;
-  phone?: string | null;
-}
-
 export interface ChangePasswordInput {
   currentPassword: string;
   newPassword: string;
@@ -101,9 +93,7 @@ export async function register(input: RegisterInput): Promise<AuthResult> {
 }
 
 export async function login(input: LoginInput): Promise<AuthResult> {
-  const user = await User.findOne({ email: input.email }).select(
-    '+failedLogins +lockedUntil +temporaryPasswordExpiresAt',
-  );
+  const user = await User.findOne({ email: input.email }).select('+failedLogins +lockedUntil');
 
   // Same error for unknown email and wrong password (cahier 23.1).
   if (!user) throw AppError.invalidCredentials();
@@ -137,14 +127,6 @@ export async function login(input: LoginInput): Promise<AuthResult> {
   // R35 — a staff account of a suspended/pending clinic is refused here.
   await assertClinicActiveForStaff(user);
 
-  if (isTemporaryPasswordExpired(user)) {
-    throw new AppError(
-      403,
-      ErrorCode.TEMPORARY_PASSWORD_EXPIRED,
-      'The temporary password has expired — contact your clinic administrator',
-    );
-  }
-
   user.failedLogins = 0;
   user.lockedUntil = null;
   await user.save();
@@ -159,41 +141,9 @@ export async function me(userId: string) {
   return toUserDTO(user);
 }
 
-export async function updateMe(userId: string, input: UpdateMyProfileInput) {
-  let updatedUser: HydratedDocument<IUser> | undefined;
-  await mongoose.connection.transaction(async (session) => {
-    const user = await User.findById(userId).session(session);
-    if (!user || !user.isActive) throw AppError.unauthorized('Session no longer valid');
-    await assertClinicActiveForStaff(user);
-
-    user.name = input.name;
-    if (input.phone !== undefined) user.phone = input.phone;
-    await user.save({ session });
-
-    if (user.role === 'DOCTOR' && user.doctorId) {
-      await Doctor.updateOne(
-        { _id: user.doctorId, userId: user._id },
-        { $set: { fullName: user.name } },
-        { session },
-      );
-    }
-    updatedUser = user;
-  });
-
-  if (!updatedUser) throw AppError.unauthorized('Session no longer valid');
-  return toUserDTO(updatedUser);
-}
-
 export async function changePassword(userId: string, input: ChangePasswordInput): Promise<void> {
-  const user = await User.findById(userId).select('+temporaryPasswordExpiresAt');
+  const user = await User.findById(userId);
   if (!user) throw AppError.unauthorized('Session no longer valid');
-  if (isTemporaryPasswordExpired(user)) {
-    throw new AppError(
-      403,
-      ErrorCode.TEMPORARY_PASSWORD_EXPIRED,
-      'The temporary password has expired — contact your clinic administrator',
-    );
-  }
 
   const currentOk = await argon2.verify(user.passwordHash, input.currentPassword);
   if (!currentOk) {
@@ -202,7 +152,6 @@ export async function changePassword(userId: string, input: ChangePasswordInput)
 
   user.passwordHash = await argon2.hash(input.newPassword, { type: argon2.argon2id });
   user.mustChangePassword = false;
-  user.temporaryPasswordExpiresAt = null;
   user.failedLogins = 0;
   user.lockedUntil = null;
   await user.save();

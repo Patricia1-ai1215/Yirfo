@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto';
-import mongoose from 'mongoose';
 import type { Types } from 'mongoose';
 import { SignJWT, jwtVerify } from 'jose';
 
@@ -10,7 +9,6 @@ import { pageMeta, type PageMeta } from '../../shared/pagination.js';
 import { Clinic } from '../clinics/clinic.model.js';
 import { Doctor, type IDoctor } from '../doctors/doctor.model.js';
 import { resolveBookableWindow } from '../doctors/slots.service.js';
-import { User } from '../auth/user.model.js';
 import { Appointment, type IAppointment } from './appointment.model.js';
 
 /**
@@ -87,51 +85,38 @@ export async function bookAppointment(patientId: string, input: BookInput): Prom
     throw new AppError(422, ErrorCode.SLOT_IN_PAST, 'The requested slot has already started');
   }
 
+  // API6 — a patient cannot hold two overlapping bookings on the same day.
+  const overlap = await Appointment.countDocuments({
+    patientId,
+    date: input.date,
+    status: 'BOOKED',
+    startTime: { $lt: endTime },
+    endTime: { $gt: input.startTime },
+  });
+  if (overlap > 0) {
+    throw AppError.conflict('You already have an appointment at this time', ErrorCode.APPOINTMENT_OVERLAP);
+  }
+
+  // API6 — cap on active appointments.
+  const active = await Appointment.countDocuments({ patientId, status: 'BOOKED' });
+  if (active >= MAX_ACTIVE_APPOINTMENTS) {
+    throw AppError.conflict(
+      `Too many active appointments (max ${MAX_ACTIVE_APPOINTMENTS})`,
+      ErrorCode.APPOINTMENT_LIMIT,
+    );
+  }
+
   try {
-    return await mongoose.connection.transaction(async (session) => {
-      // Serialize this patient's bookings on their user document. With the
-      // lock and both checks in one transaction, concurrent requests cannot
-      // all observe a stale count and exceed API6's active-booking cap.
-      const lock = await User.updateOne(
-        { _id: patientId, role: 'PATIENT' },
-        { $inc: { appointmentBookingVersion: 1 } },
-        { session },
-      );
-      if (lock.matchedCount !== 1) throw AppError.forbidden('Only patient accounts can book appointments');
-
-      // API6 — a patient cannot hold two overlapping bookings on the same day.
-      const overlap = await Appointment.countDocuments({
-        patientId,
-        date: input.date,
-        status: 'BOOKED',
-        startTime: { $lt: endTime },
-        endTime: { $gt: input.startTime },
-      }).session(session);
-      if (overlap > 0) {
-        throw AppError.conflict('You already have an appointment at this time', ErrorCode.APPOINTMENT_OVERLAP);
-      }
-
-      // API6 — cap on active appointments, checked after acquiring the lock.
-      const active = await Appointment.countDocuments({ patientId, status: 'BOOKED' }).session(session);
-      if (active >= MAX_ACTIVE_APPOINTMENTS) {
-        throw AppError.conflict(
-          `Too many active appointments (max ${MAX_ACTIVE_APPOINTMENTS})`,
-          ErrorCode.APPOINTMENT_LIMIT,
-        );
-      }
-
-      const created = new Appointment({
-        patientId,
-        doctorId: doctor._id,
-        clinicId: doctor.clinicId,
-        date: input.date,
-        startTime: input.startTime,
-        endTime,
-        status: 'BOOKED',
-      });
-      await created.save({ session });
-      return toAppointmentDTO(created);
+    const created = await Appointment.create({
+      patientId,
+      doctorId: doctor._id,
+      clinicId: doctor.clinicId,
+      date: input.date,
+      startTime: input.startTime,
+      endTime,
+      status: 'BOOKED',
     });
+    return toAppointmentDTO(created);
   } catch (error) {
     if ((error as { code?: number }).code === 11000) {
       // R6 — the partial unique index is the final arbiter under concurrency.

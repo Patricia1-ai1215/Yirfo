@@ -9,7 +9,6 @@ import { User } from '../auth/user.model.js';
 import { Clinic, generateClinicCode, type IClinic } from '../clinics/clinic.model.js';
 import { Doctor } from '../doctors/doctor.model.js';
 import { revokeStaffSessionsForClinic } from '../auth/token.service.js';
-import { temporaryPasswordExpiry } from '../auth/temporary-password.js';
 
 /**
  * Platform space — SUPER_ADMIN only (section 27.4, rules R34/R38/R39/R40).
@@ -195,7 +194,6 @@ export async function createClinicByPlatform(
         clinicId: created._id,
         isOwner: true,
         mustChangePassword: true, // R19 — temporary password
-        temporaryPasswordExpiresAt: temporaryPasswordExpiry(),
         createdBy: actor.label,
       });
       await Clinic.updateOne({ _id: created._id }, { $set: { ownerId: admin._id } });

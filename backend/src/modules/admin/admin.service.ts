@@ -9,7 +9,6 @@ import { pageMeta, type PageMeta } from '../../shared/pagination.js';
 import { writeAudit } from '../audit/audit-log.model.js';
 import { listAdminAuditLogs } from '../audit/audit.service.js';
 import { revokeAllForUser } from '../auth/token.service.js';
-import { temporaryPasswordExpiry } from '../auth/temporary-password.js';
 import { User, type IUser } from '../auth/user.model.js';
 import { Clinic, type IClinic } from '../clinics/clinic.model.js';
 import { Doctor, type IDoctor } from '../doctors/doctor.model.js';
@@ -143,7 +142,6 @@ export async function createStaff(actor: AdminActor, input: CreateStaffInput) {
     clinicId: actor.clinicId, // R31 — from the token, never from the body
     phone: input.phone ?? null,
     mustChangePassword: true, // R19: change required at first login
-    temporaryPasswordExpiresAt: temporaryPasswordExpiry(),
     createdBy: actor.label,
   });
 
@@ -256,7 +254,6 @@ export async function resetUserPassword(actor: AdminActor, targetId: string) {
   const temporaryPassword = generateTemporaryPassword();
   target.passwordHash = await argon2.hash(temporaryPassword, { type: argon2.argon2id });
   target.mustChangePassword = true;
-  target.temporaryPasswordExpiresAt = temporaryPasswordExpiry();
   target.failedLogins = 0;
   target.lockedUntil = null;
   await target.save();

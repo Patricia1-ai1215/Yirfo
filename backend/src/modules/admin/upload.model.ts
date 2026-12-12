@@ -6,8 +6,6 @@ export interface IUpload {
   kind: 'LOGO' | 'COVER';
   key: string;
   status: 'PENDING' | 'ACTIVE';
-  expiresAt: Date | null;
-  cleanupKey?: string | null;
   createdBy: Types.ObjectId;
   createdAt: Date;
 }
@@ -18,8 +16,6 @@ const uploadSchema = new Schema<IUpload>(
     kind: { type: String, enum: ['LOGO', 'COVER'], required: true },
     key: { type: String, required: true },
     status: { type: String, enum: ['PENDING', 'ACTIVE'], required: true, default: 'PENDING' },
-    expiresAt: { type: Date, default: null },
-    cleanupKey: { type: String, default: null },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     createdAt: { type: Date, default: () => new Date() },
   },
@@ -27,7 +23,7 @@ const uploadSchema = new Schema<IUpload>(
 );
 
 uploadSchema.index({ clinicId: 1, createdAt: -1 });
-uploadSchema.index({ status: 1, expiresAt: 1 });
-uploadSchema.index({ status: 1, cleanupKey: 1 });
+// R29 — sweep never-confirmed uploads; document cleanup after 24 h via TTL.
+uploadSchema.index({ createdAt: 1 }, { expireAfterSeconds: 24 * 60 * 60 });
 
 export const Upload = model<IUpload>('Upload', uploadSchema);

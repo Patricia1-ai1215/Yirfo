@@ -57,11 +57,6 @@ process.env.MONGODB_URI = uri; // env schema validates at first import
 const { connectDb } = await import('../src/config/db.js');
 await connectDb(uri);
 
-// Keep the scenario deterministic and within the seeded doctor's 07:00–19:00
-// schedule, regardless of the machine's local time or weekday.
-const { now, setClock, zonedDay } = await import('../src/shared/clock.js');
-setClock(new Date('2026-12-07T06:00:00.000Z'));
-
 const { createApp } = await import('../src/app.js');
 const app = createApp();
 const server = app.listen(0);
@@ -114,13 +109,12 @@ const clinicId = clinics.body.data[0].id;
 const doctors = await api('GET', `/clinics/${clinicId}/doctors`, { token: patient });
 ok('doctors list 200', doctors.status === 200 && doctors.body.data.length >= 1);
 const doctorId = doctors.body.data.find((d: any) => d.fullName.includes('Kaboré'))?.id;
-const today = zonedDay(now(), 'Africa/Ouagadougou');
+const today = new Date().toISOString().slice(0, 10);
 const slots = await api('GET', `/clinics/${clinicId}/doctors/${doctorId}/slots?date=${today}`, { token: patient });
 ok('slots computed for today', slots.status === 200 && slots.body.data.slots.length === 36);
 
 console.log('\n[4] Patient books the first free slot (US04)');
 const free = slots.body.data.slots.find((s: any) => s.available);
-if (!free) throw new Error(`Seeded doctor has no free slot on ${today}`);
 const book = await api('POST', '/appointments', { token: patient, body: { doctorId, date: today, startTime: free.startTime } });
 ok(`booking ${free.startTime} → 201`, book.status === 201, JSON.stringify(book.body));
 const doubleBook = await api('POST', '/appointments', { token: patient, body: { doctorId, date: today, startTime: free.startTime } });

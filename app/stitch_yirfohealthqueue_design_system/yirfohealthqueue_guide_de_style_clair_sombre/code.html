@@ -1,0 +1,807 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YirfoHealthQueue — Guide de style (Clair &amp; Sombre)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0F766E',
+        'brand-teal-dark': '#2DD4BF',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CCFBF1',
+        'light-on-primary-container': '#003733',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9E5E2',
+        'light-on-secondary-container': '#1E3532',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#370E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F7F9',
+        'light-surface-container': '#EEF2F5',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#434847',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#DCE4E2',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#2DD4BF',
+        'light-status-waiting': '#B45309',
+        'light-on-status-waiting': '#FFFFFF',
+        'light-status-waiting-container': '#FEF3C7',
+        'light-on-status-waiting-container': '#78350F',
+        'light-status-called': '#15803D',
+        'light-on-status-called': '#FFFFFF',
+        'light-status-called-container': '#DCFCE7',
+        'light-on-status-called-container': '#14532D',
+        'light-status-done': '#475569',
+        'light-on-status-done': '#FFFFFF',
+        'light-status-done-container': '#F1F5F9',
+        'light-on-status-done-container': '#334155',
+        'light-status-cancelled': '#B91C1C',
+        'light-on-status-cancelled': '#FFFFFF',
+        'light-status-cancelled-container': '#FEE2E2',
+        'light-on-status-cancelled-container': '#7F1D1D',
+        'dark-primary': '#2DD4BF',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#ACCDC8',
+        'dark-on-secondary': '#173532',
+        'dark-secondary-container': '#283D3A',
+        'dark-on-secondary-container': '#D9E5E2',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#72361B',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1110',
+        'dark-on-background': '#E2E8E7',
+        'dark-surface': '#0B1110',
+        'dark-surface-dim': '#0B1110',
+        'dark-surface-bright': '#263330',
+        'dark-surface-container-lowest': '#080D0C',
+        'dark-surface-container-low': '#111917',
+        'dark-surface-container': '#16201E',
+        'dark-surface-container-high': '#1E2B28',
+        'dark-surface-container-highest': '#273633',
+        'dark-on-surface': '#E2E8E7',
+        'dark-surface-variant': '#2E3D3A',
+        'dark-on-surface-variant': '#B0BEBC',
+        'dark-outline': '#7A8A88',
+        'dark-outline-variant': '#2E3D3A',
+        'dark-inverse-surface': '#E2E8E7',
+        'dark-inverse-on-surface': '#181C1C',
+        'dark-inverse-primary': '#0F766E',
+        'dark-status-waiting': '#FBBF24',
+        'dark-on-status-waiting': '#451A03',
+        'dark-status-waiting-container': '#451A03',
+        'dark-on-status-waiting-container': '#FDE68A',
+        'dark-status-called': '#4ADE80',
+        'dark-on-status-called': '#052E16',
+        'dark-status-called-container': '#052E16',
+        'dark-on-status-called-container': '#BBF7D0',
+        'dark-status-done': '#94A3B8',
+        'dark-on-status-done': '#0F172A',
+        'dark-status-done-container': '#1E293B',
+        'dark-on-status-done-container': '#E2E8F0',
+        'dark-status-cancelled': '#F87171',
+        'dark-on-status-cancelled': '#450A0A',
+        'dark-status-cancelled-container': '#450A0A',
+        'dark-on-status-cancelled-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .material-symbols-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased p-6">
+
+  <!-- En-tête global du Guide de style -->
+  <header class="max-w-[1392px] mx-auto mb-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/50 p-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-lg bg-brand-teal flex items-center justify-center shadow-sm" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 5V19M5 12H19" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="font-headline text-headline-md tracking-tight">
+          <span class="text-light-on-surface">Yirfo</span><span class="text-brand-teal">HealthQueue</span>
+        </div>
+        <p class="text-body-md text-light-on-surface-variant">
+          Guide de style Material 3 · Rendez-vous &amp; file d&#39;attente en direct (Ouagadougou)
+        </p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">Police : Inter</span>
+      <span class="px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Cibles tactiles ≥ 48dp</span>
+      <span class="px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Contraste WCAG AA</span>
+      <span class="px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Marges 16dp · Cartes 16px</span>
+    </div>
+  </header>
+
+  <!-- Grille comparative Mode Clair / Mode Sombre -->
+  <main class="max-w-[1392px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+    <!-- ===================================================================== -->
+    <!-- COLONNE 1 : MODE CLAIR                                                -->
+    <!-- ===================================================================== -->
+    <section aria-label="Mode Clair" class="rounded-xl bg-light-background text-light-on-background border border-light-outline-variant/60 p-4 sm:p-6 flex flex-col gap-8">
+
+      <!-- Bandeau Mode Clair + Logo -->
+      <div class="flex items-center justify-between border-b border-light-outline-variant/50 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
+          </div>
+          <div>
+            <div class="font-title text-title-lg"><span class="text-light-on-surface">Yirfo</span><span class="text-light-primary">HealthQueue</span></div>
+            <div class="text-label-md text-light-on-surface-variant">Mode clair · Fond #EEF3F2 · Cartes #FFFFFF</div>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-md text-light-on-surface">
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">light_mode</span>
+          Clair
+        </span>
+      </div>
+
+      <!-- 1. Couleurs & Surfaces -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">1. Couleurs &amp; Surfaces</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-lg bg-light-surface-container-lowest p-3 border border-light-outline-variant/40">
+            <div class="h-10 rounded-sm bg-light-primary mb-2"></div>
+            <div class="font-label text-label-md">Primaire</div>
+            <div class="text-label-sm text-light-on-surface-variant">#0F766E</div>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-lowest p-3 border border-light-outline-variant/40">
+            <div class="h-10 rounded-sm bg-light-primary-container mb-2"></div>
+            <div class="font-label text-label-md">Conteneur</div>
+            <div class="text-label-sm text-light-on-surface-variant">#CCFBF1</div>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-lowest p-3 border border-light-outline-variant/40">
+            <div class="h-10 rounded-sm bg-light-background border border-light-outline-variant mb-2"></div>
+            <div class="font-label text-label-md">Fond</div>
+            <div class="text-label-sm text-light-on-surface-variant">#EEF3F2</div>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-lowest p-3 border border-light-outline-variant/40">
+            <div class="h-10 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant mb-2"></div>
+            <div class="font-label text-label-md">Carte</div>
+            <div class="text-label-sm text-light-on-surface-variant">#FFFFFF</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Typographie -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">2. Typographie (Inter)</h2>
+        <div class="rounded-lg bg-light-surface-container-lowest p-4 border border-light-outline-variant/40 shadow-sm flex flex-col gap-3">
+          <div class="flex items-baseline justify-between border-b border-light-outline-variant/30 pb-2">
+            <span class="font-display text-display-lg tabular-nums text-light-primary">04</span>
+            <span class="text-label-md text-light-on-surface-variant">Display Lg · 48px ExtraBold (Position file)</span>
+          </div>
+          <div class="flex items-baseline justify-between border-b border-light-outline-variant/30 pb-2">
+            <span class="font-headline text-headline-md">Cliniques à Ouagadougou</span>
+            <span class="text-label-md text-light-on-surface-variant">Headline Md · 22px Bold</span>
+          </div>
+          <div class="flex items-baseline justify-between border-b border-light-outline-variant/30 pb-2">
+            <span class="font-title text-title-md">Dr. Issa Kaboré · Médecine générale</span>
+            <span class="text-label-md text-light-on-surface-variant">Title Md · 16px SemiBold</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant">Votre estimation d&#39;attente est mise à jour en direct.</span>
+            <span class="text-label-md text-light-on-surface-variant">Body Md · 14px</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Boutons -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">3. Boutons (56dp principal · ≥ 48dp tactile)</h2>
+        <div class="rounded-lg bg-light-surface-container-lowest p-4 border border-light-outline-variant/40 shadow-sm flex flex-wrap items-center gap-3">
+          <button type="button" class="min-h-[56px] px-5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg inline-flex items-center gap-2 shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+            Prendre un ticket
+          </button>
+          <button type="button" class="min-h-[48px] px-4 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg inline-flex items-center gap-2">
+            Réserver un créneau
+          </button>
+          <button type="button" class="min-h-[48px] px-4 rounded-md border border-light-outline-variant text-light-primary font-label text-label-lg inline-flex items-center gap-2">
+            Réessayer
+          </button>
+          <button type="button" class="min-h-[48px] px-4 rounded-md bg-light-error-container text-light-on-error-container font-label text-label-lg inline-flex items-center gap-2">
+            Annuler
+          </button>
+          <button type="button" disabled class="min-h-[56px] px-5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg opacity-40 cursor-not-allowed">
+            Indisponible
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Champs de saisie -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">4. Champs de saisie</h2>
+        <div class="rounded-lg bg-light-surface-container-lowest p-4 border border-light-outline-variant/40 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface-variant">Rechercher une clinique</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-light-outline absolute left-3.5" aria-hidden="true">search</span>
+              <input type="search" placeholder="Nom ou quartier..." class="w-full min-h-[48px] pl-10 pr-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+            </div>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-error">Adresse e-mail</span>
+            <input type="email" value="patiente@" aria-invalid="true" class="w-full min-h-[48px] px-3.5 rounded-md bg-light-surface-container-lowest border-2 border-light-error text-body-md text-light-on-surface outline-none">
+            <span class="text-label-md text-light-error flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+              Adresse e-mail invalide
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 5. Badges de statut & 6. Puces (Chips) -->
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <h2 class="font-headline text-title-lg mb-3">5. Badges de statut (icône + libellé)</h2>
+          <div class="rounded-lg bg-light-surface-container-lowest p-4 border border-light-outline-variant/40 shadow-sm flex flex-wrap gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-status-waiting-container text-light-on-status-waiting-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+              En attente
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-status-called-container text-light-on-status-called-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">notifications_active</span>
+              Appelé
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-status-done-container text-light-on-status-done-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+              Terminé
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-status-cancelled-container text-light-on-status-cancelled-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
+              Annulé
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-headline text-title-lg mb-3">6. Puces (Chips)</h2>
+          <div class="rounded-lg bg-light-surface-container-lowest p-4 border border-light-outline-variant/40 shadow-sm flex flex-wrap gap-2.5">
+            <button type="button" aria-pressed="true" class="min-h-[48px] px-4 rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary font-label text-label-md inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              Tous
+            </button>
+            <button type="button" aria-pressed="false" class="min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md inline-flex items-center gap-1.5">
+              Avec RDV
+            </button>
+            <button type="button" aria-pressed="false" class="min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md inline-flex items-center gap-1.5">
+              Sans RDV
+            </button>
+            <button type="button" class="min-h-[48px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">schedule</span>
+              09:30
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Cartes -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">7. Cartes (arrondi 16px)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/40 p-4 shadow-sm">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <div class="font-title text-title-md">CM Sainte-Marie</div>
+                <div class="text-body-md text-light-on-surface-variant">Ticket #A-18</div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-status-waiting-container text-light-on-status-waiting-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                En attente
+              </span>
+            </div>
+            <div class="flex items-end justify-between pt-3 border-t border-light-outline-variant/30">
+              <div>
+                <div class="text-label-sm text-light-on-surface-variant">Position</div>
+                <div class="font-display text-display-lg-mobile tabular-nums text-light-primary">04</div>
+              </div>
+              <div class="text-right">
+                <div class="text-label-sm text-light-on-surface-variant">Attente estimée</div>
+                <div class="font-title text-title-lg tabular-nums">~25 min</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/40 p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="font-title text-title-md">Polyclinique Notre-Dame</div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-status-called-container text-light-on-status-called-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">notifications_active</span>
+                  Appelé
+                </span>
+              </div>
+              <div class="text-body-md text-light-on-surface-variant mb-3">Dr. Salif Sawadogo · Pédiatrie</div>
+            </div>
+            <div class="rounded-md bg-light-status-called-container/60 px-3 py-2 text-label-lg text-light-on-status-called-container flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>
+              C&#39;est à vous · Salle 2
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 8. Barre supérieure & 9. Navigation inférieure -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">8. Top App Bar &amp; 9. Bottom Navigation</h2>
+        <div class="rounded-lg overflow-hidden border border-light-outline-variant/50 shadow-sm flex flex-col gap-4 bg-light-surface-container-low p-3">
+          <!-- Top App Bar -->
+          <div class="rounded-md bg-light-surface-container-lowest px-4 h-16 flex items-center justify-between border border-light-outline-variant/40">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-sm bg-light-primary flex items-center justify-center" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
+              </div>
+              <span class="font-title text-title-lg"><span class="text-light-on-surface">Yirfo</span><span class="text-light-primary">HealthQueue</span></span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="px-2.5 py-1 rounded-full bg-light-status-called-container text-light-on-status-called-container text-label-sm font-label flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-light-status-called"></span>En direct
+              </span>
+              <button type="button" aria-label="Changer de thème" class="w-12 h-12 rounded-full flex items-center justify-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dark_mode</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation (5 items exacts) -->
+          <nav aria-label="Navigation patient" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant/40 px-1 py-2 grid grid-cols-5">
+            <a href="#accueil" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-light-primary">
+              <span class="px-4 py-1 rounded-full bg-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined material-symbols-filled text-[20px]" aria-hidden="true">home</span>
+              </span>
+              <span class="font-label text-label-sm font-semibold">Accueil</span>
+            </a>
+            <a href="#cliniques" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_hospital</span>
+              <span class="font-label text-label-sm">Cliniques</span>
+            </a>
+            <a href="#rdv" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+              <span class="font-label text-label-sm">Rendez-vous</span>
+            </a>
+            <a href="#historique" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+              <span class="font-label text-label-sm">Historique</span>
+            </a>
+            <a href="#profil" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+              <span class="font-label text-label-sm">Profil</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- 10. Snackbar & 11. Bottom Sheet -->
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <h2 class="font-headline text-title-lg mb-3">10. Snackbar</h2>
+          <div class="rounded-md bg-light-inverse-surface text-light-inverse-on-surface px-4 py-3 flex items-center justify-between gap-3 shadow-md">
+            <span class="text-body-md">Ticket #A-18 enregistré. Position : 4e.</span>
+            <button type="button" class="min-h-[48px] px-2 font-label text-label-lg text-light-inverse-primary">Voir</button>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-headline text-title-lg mb-3">11. Feuille inférieure (Bottom Sheet)</h2>
+          <div class="rounded-t-xl rounded-b-lg bg-light-surface-container-lowest border border-light-outline-variant/50 p-5 shadow-md">
+            <div class="w-9 h-1 rounded-full bg-light-outline-variant mx-auto mb-4"></div>
+            <h3 class="font-headline text-title-lg mb-1">Confirmer le ticket du jour</h3>
+            <p class="text-body-md text-light-on-surface-variant mb-4">
+              Centre Médical Sainte-Marie · Temps d&#39;attente estimé : ~25 min.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button type="button" class="flex-1 min-h-[56px] rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg">
+                Confirmer mon ticket
+              </button>
+              <button type="button" class="min-h-[56px] px-5 rounded-lg border border-light-outline-variant text-light-on-surface font-label text-label-lg">
+                Annuler
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- COLONNE 2 : MODE SOMBRE                                               -->
+    <!-- ===================================================================== -->
+    <section aria-label="Mode Sombre" class="dark rounded-xl bg-dark-background text-dark-on-background border border-dark-outline-variant p-4 sm:p-6 flex flex-col gap-8">
+
+      <!-- Bandeau Mode Sombre + Logo -->
+      <div class="flex items-center justify-between border-b border-dark-outline-variant pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-brand-teal flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
+          </div>
+          <div>
+            <div class="font-title text-title-lg"><span class="text-dark-on-surface">Yirfo</span><span class="text-dark-primary">HealthQueue</span></div>
+            <div class="text-label-md text-dark-on-surface-variant">Mode sombre · Fond #0B1110 · Cartes #16201E</div>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-md text-dark-on-surface">
+          <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">dark_mode</span>
+          Sombre
+        </span>
+      </div>
+
+      <!-- 1. Couleurs & Surfaces -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">1. Couleurs &amp; Surfaces</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-lg bg-dark-surface-container p-3 border border-dark-outline-variant">
+            <div class="h-10 rounded-sm bg-dark-primary mb-2"></div>
+            <div class="font-label text-label-md">Primaire</div>
+            <div class="text-label-sm text-dark-on-surface-variant">#2DD4BF</div>
+          </div>
+          <div class="rounded-lg bg-dark-surface-container p-3 border border-dark-outline-variant">
+            <div class="h-10 rounded-sm bg-dark-primary-container mb-2"></div>
+            <div class="font-label text-label-md">Conteneur</div>
+            <div class="text-label-sm text-dark-on-surface-variant">#0F766E</div>
+          </div>
+          <div class="rounded-lg bg-dark-surface-container p-3 border border-dark-outline-variant">
+            <div class="h-10 rounded-sm bg-dark-background border border-dark-outline-variant mb-2"></div>
+            <div class="font-label text-label-md">Fond</div>
+            <div class="text-label-sm text-dark-on-surface-variant">#0B1110</div>
+          </div>
+          <div class="rounded-lg bg-dark-surface-container p-3 border border-dark-outline-variant">
+            <div class="h-10 rounded-sm bg-dark-surface-container border border-dark-outline-variant mb-2"></div>
+            <div class="font-label text-label-md">Carte</div>
+            <div class="text-label-sm text-dark-on-surface-variant">#16201E</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Typographie -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">2. Typographie (Inter)</h2>
+        <div class="rounded-lg bg-dark-surface-container p-4 border border-dark-outline-variant flex flex-col gap-3">
+          <div class="flex items-baseline justify-between border-b border-dark-outline-variant pb-2">
+            <span class="font-display text-display-lg tabular-nums text-dark-primary">04</span>
+            <span class="text-label-md text-dark-on-surface-variant">Display Lg · 48px ExtraBold (Position file)</span>
+          </div>
+          <div class="flex items-baseline justify-between border-b border-dark-outline-variant pb-2">
+            <span class="font-headline text-headline-md">Cliniques à Ouagadougou</span>
+            <span class="text-label-md text-dark-on-surface-variant">Headline Md · 22px Bold</span>
+          </div>
+          <div class="flex items-baseline justify-between border-b border-dark-outline-variant pb-2">
+            <span class="font-title text-title-md">Dr. Issa Kaboré · Médecine générale</span>
+            <span class="text-label-md text-dark-on-surface-variant">Title Md · 16px SemiBold</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span class="font-body text-body-md text-dark-on-surface-variant">Votre estimation d&#39;attente est mise à jour en direct.</span>
+            <span class="text-label-md text-dark-on-surface-variant">Body Md · 14px</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Boutons -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">3. Boutons (56dp principal · ≥ 48dp tactile)</h2>
+        <div class="rounded-lg bg-dark-surface-container p-4 border border-dark-outline-variant flex flex-wrap items-center gap-3">
+          <button type="button" class="min-h-[56px] px-5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg inline-flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+            Prendre un ticket
+          </button>
+          <button type="button" class="min-h-[48px] px-4 rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg inline-flex items-center gap-2">
+            Réserver un créneau
+          </button>
+          <button type="button" class="min-h-[48px] px-4 rounded-md border border-dark-outline-variant text-dark-primary font-label text-label-lg inline-flex items-center gap-2">
+            Réessayer
+          </button>
+          <button type="button" class="min-h-[48px] px-4 rounded-md bg-dark-error-container text-dark-on-error-container font-label text-label-lg inline-flex items-center gap-2">
+            Annuler
+          </button>
+          <button type="button" disabled class="min-h-[56px] px-5 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg opacity-40 cursor-not-allowed">
+            Indisponible
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Champs de saisie -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">4. Champs de saisie</h2>
+        <div class="rounded-lg bg-dark-surface-container p-4 border border-dark-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Rechercher une clinique</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-dark-outline absolute left-3.5" aria-hidden="true">search</span>
+              <input type="search" placeholder="Nom ou quartier..." class="w-full min-h-[48px] pl-10 pr-3 rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary outline-none">
+            </div>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-dark-error">Adresse e-mail</span>
+            <input type="email" value="patiente@" aria-invalid="true" class="w-full min-h-[48px] px-3.5 rounded-md bg-dark-surface-container-low border-2 border-dark-error text-body-md text-dark-on-surface outline-none">
+            <span class="text-label-md text-dark-error flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+              Adresse e-mail invalide
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 5. Badges de statut & 6. Puces (Chips) -->
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <h2 class="font-headline text-title-lg mb-3">5. Badges de statut (icône + libellé)</h2>
+          <div class="rounded-lg bg-dark-surface-container p-4 border border-dark-outline-variant flex flex-wrap gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-status-waiting-container text-dark-on-status-waiting-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+              En attente
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-status-called-container text-dark-on-status-called-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">notifications_active</span>
+              Appelé
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-status-done-container text-dark-on-status-done-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+              Terminé
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-status-cancelled-container text-dark-on-status-cancelled-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
+              Annulé
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-headline text-title-lg mb-3">6. Puces (Chips)</h2>
+          <div class="rounded-lg bg-dark-surface-container p-4 border border-dark-outline-variant flex flex-wrap gap-2.5">
+            <button type="button" aria-pressed="true" class="min-h-[48px] px-4 rounded-full bg-dark-primary-container text-dark-on-primary-container border border-dark-primary font-label text-label-md inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              Tous
+            </button>
+            <button type="button" aria-pressed="false" class="min-h-[48px] px-4 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-md inline-flex items-center gap-1.5">
+              Avec RDV
+            </button>
+            <button type="button" aria-pressed="false" class="min-h-[48px] px-4 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-md inline-flex items-center gap-1.5">
+              Sans RDV
+            </button>
+            <button type="button" class="min-h-[48px] px-4 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-md inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">schedule</span>
+              09:30
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Cartes -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">7. Cartes (arrondi 16px · surface #16201E)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <article class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <div class="font-title text-title-md">CM Sainte-Marie</div>
+                <div class="text-body-md text-dark-on-surface-variant">Ticket #A-18</div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-status-waiting-container text-dark-on-status-waiting-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                En attente
+              </span>
+            </div>
+            <div class="flex items-end justify-between pt-3 border-t border-dark-outline-variant">
+              <div>
+                <div class="text-label-sm text-dark-on-surface-variant">Position</div>
+                <div class="font-display text-display-lg-mobile tabular-nums text-dark-primary">04</div>
+              </div>
+              <div class="text-right">
+                <div class="text-label-sm text-dark-on-surface-variant">Attente estimée</div>
+                <div class="font-title text-title-lg tabular-nums">~25 min</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="font-title text-title-md">Polyclinique Notre-Dame</div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-status-called-container text-dark-on-status-called-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">notifications_active</span>
+                  Appelé
+                </span>
+              </div>
+              <div class="text-body-md text-dark-on-surface-variant mb-3">Dr. Salif Sawadogo · Pédiatrie</div>
+            </div>
+            <div class="rounded-md bg-dark-status-called-container px-3 py-2 text-label-lg text-dark-on-status-called-container flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>
+              C&#39;est à vous · Salle 2
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 8. Barre supérieure & 9. Navigation inférieure -->
+      <div>
+        <h2 class="font-headline text-title-lg mb-3">8. Top App Bar &amp; 9. Bottom Navigation</h2>
+        <div class="rounded-lg overflow-hidden border border-dark-outline-variant flex flex-col gap-4 bg-dark-surface-container-low p-3">
+          <!-- Top App Bar -->
+          <div class="rounded-md bg-dark-surface-container px-4 h-16 flex items-center justify-between border border-dark-outline-variant">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-sm bg-brand-teal flex items-center justify-center" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
+              </div>
+              <span class="font-title text-title-lg"><span class="text-dark-on-surface">Yirfo</span><span class="text-dark-primary">HealthQueue</span></span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="px-2.5 py-1 rounded-full bg-dark-status-called-container text-dark-on-status-called-container text-label-sm font-label flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-dark-status-called"></span>En direct
+              </span>
+              <button type="button" aria-label="Changer de thème" class="w-12 h-12 rounded-full flex items-center justify-center text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">light_mode</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation (5 items exacts) -->
+          <nav aria-label="Navigation patient sombre" class="rounded-md bg-dark-surface-container border border-dark-outline-variant px-1 py-2 grid grid-cols-5">
+            <a href="#accueil-d" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-dark-primary">
+              <span class="px-4 py-1 rounded-full bg-dark-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined material-symbols-filled text-[20px]" aria-hidden="true">home</span>
+              </span>
+              <span class="font-label text-label-sm font-semibold">Accueil</span>
+            </a>
+            <a href="#cliniques-d" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_hospital</span>
+              <span class="font-label text-label-sm">Cliniques</span>
+            </a>
+            <a href="#rdv-d" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+              <span class="font-label text-label-sm">Rendez-vous</span>
+            </a>
+            <a href="#historique-d" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+              <span class="font-label text-label-sm">Historique</span>
+            </a>
+            <a href="#profil-d" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+              <span class="font-label text-label-sm">Profil</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- 10. Snackbar & 11. Bottom Sheet -->
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <h2 class="font-headline text-title-lg mb-3">10. Snackbar</h2>
+          <div class="rounded-md bg-dark-inverse-surface text-dark-inverse-on-surface px-4 py-3 flex items-center justify-between gap-3">
+            <span class="text-body-md">Ticket #A-18 enregistré. Position : 4e.</span>
+            <button type="button" class="min-h-[48px] px-2 font-label text-label-lg text-dark-inverse-primary">Voir</button>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-headline text-title-lg mb-3">11. Feuille inférieure (Bottom Sheet)</h2>
+          <div class="rounded-t-xl rounded-b-lg bg-dark-surface-container border border-dark-outline-variant p-5">
+            <div class="w-9 h-1 rounded-full bg-dark-outline-variant mx-auto mb-4"></div>
+            <h3 class="font-headline text-title-lg mb-1">Confirmer le ticket du jour</h3>
+            <p class="text-body-md text-dark-on-surface-variant mb-4">
+              Centre Médical Sainte-Marie · Temps d&#39;attente estimé : ~25 min.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button type="button" class="flex-1 min-h-[56px] rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg">
+                Confirmer mon ticket
+              </button>
+              <button type="button" class="min-h-[56px] px-5 rounded-lg border border-dark-outline-variant text-dark-on-surface font-label text-label-lg">
+                Annuler
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+</body></html>

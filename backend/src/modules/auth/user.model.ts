@@ -22,9 +22,6 @@ export interface IUser {
   isActive: boolean;
   /** R19: staff accounts start with a temporary password. */
   mustChangePassword: boolean;
-  temporaryPasswordExpiresAt?: Date | null;
-  /** Internal write lock serializing API6 appointment reservations per patient. */
-  appointmentBookingVersion: number;
   /** Security counters — not returned by any endpoint (API3). */
   failedLogins: number;
   lockedUntil?: Date | null;
@@ -52,8 +49,6 @@ const userSchema = new Schema<IUser>(
     phone: { type: String, trim: true, maxlength: 20, default: null },
     isActive: { type: Boolean, default: true },
     mustChangePassword: { type: Boolean, default: false },
-    temporaryPasswordExpiresAt: { type: Date, default: null, select: false },
-    appointmentBookingVersion: { type: Number, default: 0, select: false },
     failedLogins: { type: Number, default: 0, select: false },
     lockedUntil: { type: Date, default: null, select: false },
     createdBy: { type: String, default: 'public-register' },

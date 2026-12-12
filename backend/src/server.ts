@@ -2,13 +2,11 @@ import { createApp } from './app.js';
 import { connectDb, disconnectDb } from './config/db.js';
 import { env } from './config/env.js';
 import { logger } from './shared/logger.js';
-import { startImageUploadCleanup } from './modules/admin/image.service.js';
 
 async function bootstrap(): Promise<void> {
   await connectDb(env.MONGODB_URI);
 
   const app = createApp();
-  const imageCleanupTimer = startImageUploadCleanup();
   const server = app.listen(env.PORT, () => {
     logger.info(`[api] listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
   });
@@ -16,7 +14,6 @@ async function bootstrap(): Promise<void> {
   // Graceful shutdown: stop accepting, finish in-flight responses, close DB.
   async function shutdown(signal: string): Promise<void> {
     logger.info(`[api] ${signal} received — shutting down`);
-    clearInterval(imageCleanupTimer);
     server.close();
     await disconnectDb();
     process.exit(0);

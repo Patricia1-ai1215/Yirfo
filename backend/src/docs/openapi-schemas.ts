@@ -52,8 +52,7 @@ export const schemas: Record<string, SchemaObj> = {
   Error: obj(
     {
       code: str(`Machine-readable error code — VALIDATION_ERROR, INVALID_CREDENTIALS, EMAIL_TAKEN,
-UNAUTHORIZED, INVALID_REFRESH_TOKEN, SESSION_REUSED, ACCOUNT_LOCKED, ACCOUNT_DISABLED, PASSWORD_CHANGE_REQUIRED,
-TEMPORARY_PASSWORD_EXPIRED, FORBIDDEN,
+UNAUTHORIZED, INVALID_REFRESH_TOKEN, SESSION_REUSED, ACCOUNT_LOCKED, ACCOUNT_DISABLED, FORBIDDEN,
 NOT_FOUND, CONFLICT, RATE_LIMITED, INTERNAL_ERROR and the domain codes: CLINIC_CLOSED, QUEUE_PAUSED,
 QUEUE_EMPTY, TICKET_ALREADY_ACTIVE, NO_ACTIVE_TICKET, SLOT_TAKEN, SLOT_IN_PAST, OUT_OF_SCHEDULE,
 APPOINTMENT_OVERLAP, APPOINTMENT_LIMIT, APPOINTMENT_IN_PAST, INVALID_STATUS_TRANSITION, PAST_DATE,
@@ -77,7 +76,7 @@ S3_NOT_CONFIGURED, INVALID_IMAGE`),
       clinicId: nullable(id24('Clinic id for staff accounts, null for patients')),
       doctorId: nullable(id24('Doctor-profile id when role = DOCTOR')),
       phone: nullable(str()),
-      mustChangePassword: boolean('R19/R20 — true until the temporary password is changed; temporary passwords expire after 72 hours and cannot access other protected routes'),
+      mustChangePassword: boolean('R19/R20 — true right after admin-created or reset accounts; the app forces the temporary-password screen'),
       isActive: boolean('Admin DTOs only'),
       createdBy: nullable(str('Admin DTOs only — "public-register", "admin:<id>"…')),
       createdAt: str('ISO date-time'),
@@ -103,13 +102,6 @@ S3_NOT_CONFIGURED, INVALID_IMAGE`),
     ['name', 'email', 'password'],
   ),
   LoginInput: obj({ email: str(), password: str() }, ['email', 'password']),
-  UpdateMyProfileInput: obj(
-    {
-      name: str('2–60 characters'),
-      phone: nullable(str('8–20 characters; null clears the phone number')),
-    },
-    ['name'],
-  ),
   RefreshInput: obj({ refreshToken: str('The refresh token to rotate') }, ['refreshToken']),
   ChangePasswordInput: obj(
     {
@@ -498,43 +490,8 @@ S3_NOT_CONFIGURED, INVALID_IMAGE`),
     ['name', 'email', 'role'],
   ),
   CreateStaffResult: obj(
-    {
-      user: ref('AdminUser'),
-      temporaryPassword: str('Shown exactly once; expires after 72 hours and must be changed before protected API access (R19)'),
-    },
+    { user: ref('AdminUser'), temporaryPassword: str('Shown EXACTLY ONCE (R19)') },
     ['user', 'temporaryPassword'],
-  ),
-  CreateStaffInvitationInput: obj(
-    {
-      email: str('Must match the email on the patient account that accepts the invitation'),
-      role: obj({ type: 'string', enum: ['RECEPTIONIST', 'DOCTOR'] }),
-      doctor: obj(
-        {
-          speciality: str(),
-          slotMinutes: { ...int(), minimum: 5, maximum: 120, default: 20 },
-          schedule: arr(ref('ScheduleWindow')),
-        },
-        ['speciality'],
-      ),
-    },
-    ['email', 'role'],
-  ),
-  StaffInvitation: obj(
-    {
-      email: str(),
-      role: obj({ type: 'string', enum: ['RECEPTIONIST', 'DOCTOR'] }),
-      token: str('Raw single-use token; returned only on creation'),
-      expiresAt: str('ISO date-time'),
-    },
-    ['email', 'role', 'token', 'expiresAt'],
-  ),
-  AcceptStaffInvitationInput: obj(
-    { token: str('Raw single-use invitation token') },
-    ['token'],
-  ),
-  StaffInvitationAccepted: obj(
-    { user: ref('User') },
-    ['user'],
   ),
   UpdateUserInput: obj(
     {
@@ -735,7 +692,7 @@ S3_NOT_CONFIGURED, INVALID_IMAGE`),
     {
       clinic: ref('PlatformClinic'),
       admin: obj({ id: id24(), name: str(), email: str() }, ['id', 'name', 'email']),
-      temporaryPassword: str('Shown exactly once; expires after 72 hours and must be changed before protected API access (R19)'),
+      temporaryPassword: str('Shown EXACTLY ONCE (R19)'),
     },
     ['clinic', 'admin', 'temporaryPassword'],
   ),

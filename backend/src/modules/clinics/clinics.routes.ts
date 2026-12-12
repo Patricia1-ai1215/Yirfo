@@ -6,19 +6,10 @@ import { clinicIdParamSchema, listClinicsSchema, clinicCodeParamSchema } from '.
 import { slotsQuerySchema } from '../appointments/appointments.schema.js';
 import { authorize } from '../../shared/authorize.js';
 import { listSlots } from '../doctors/slots.service.js';
-import * as staffInvitationController from '../staff-invitations/staff-invitation.controller.js';
-import { acceptStaffInvitationSchema } from '../staff-invitations/staff-invitation.schema.js';
 
 // Mounted under /api/v1/clinics, already behind authenticate (cahier section 7:
 // all clinic routes require a logged-in user).
 const router = Router();
-
-router.post(
-  '/staff-invitations/accept',
-  authorize('PATIENT'),
-  validate(acceptStaffInvitationSchema),
-  staffInvitationController.accept,
-);
 
 // R33 — join by code. Registered BEFORE "/:id" so the code is never parsed
 // as an ObjectId.

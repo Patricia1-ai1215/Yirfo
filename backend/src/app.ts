@@ -133,7 +133,7 @@ export function createApp(options: AppOptions = {}): Express {
     );
     next();
   };
-  app.use('/api/docs', docsCsp, swaggerUi.serve, swaggerUi.setup(openApiSpec, { customSiteTitle: 'YirfoHqueue API', swaggerOptions: { persistAuthorization: true } }));
+  app.use('/api/docs', docsCsp, swaggerUi.serve, swaggerUi.setup(openApiSpec, { customSiteTitle: 'YirfoHealthQueue API', swaggerOptions: { persistAuthorization: true } }));
   app.get('/api/openapi.json', (_req, res) => {
     res.json(openApiSpec);
   });

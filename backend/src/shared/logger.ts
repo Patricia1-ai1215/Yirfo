@@ -6,5 +6,5 @@ import { env, isTest } from '../config/env.js';
 // must never appear here — pino-http redacts the Authorization header.
 export const logger = pino({
   level: isTest ? 'silent' : env.LOG_LEVEL,
-  base: { service: 'yirfohqueue-api' },
+  base: { service: 'yirfo-healthqueue-api' },
 });

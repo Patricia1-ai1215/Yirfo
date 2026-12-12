@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="fr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SA4. Créer une clinique (Sombre) — YirfoHealthQueue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0F766E',
+        'brand-teal-dark': '#2DD4BF',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CCFBF1',
+        'light-on-primary-container': '#003733',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9E5E2',
+        'light-on-secondary-container': '#1E3532',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#370E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F7F9',
+        'light-surface-container': '#EEF2F5',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#434847',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#DCE4E2',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#2DD4BF',
+        'light-status-waiting': '#B45309',
+        'light-on-status-waiting': '#FFFFFF',
+        'light-status-waiting-container': '#FEF3C7',
+        'light-on-status-waiting-container': '#78350F',
+        'light-status-called': '#15803D',
+        'light-on-status-called': '#FFFFFF',
+        'light-status-called-container': '#DCFCE7',
+        'light-on-status-called-container': '#14532D',
+        'light-status-done': '#475569',
+        'light-on-status-done': '#FFFFFF',
+        'light-status-done-container': '#F1F5F9',
+        'light-on-status-done-container': '#334155',
+        'light-status-cancelled': '#B91C1C',
+        'light-on-status-cancelled': '#FFFFFF',
+        'light-status-cancelled-container': '#FEE2E2',
+        'light-on-status-cancelled-container': '#7F1D1D',
+        'dark-primary': '#2DD4BF',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#ACCDC8',
+        'dark-on-secondary': '#173532',
+        'dark-secondary-container': '#283D3A',
+        'dark-on-secondary-container': '#D9E5E2',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#72361B',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1110',
+        'dark-on-background': '#E2E8E7',
+        'dark-surface': '#0B1110',
+        'dark-surface-dim': '#0B1110',
+        'dark-surface-bright': '#263330',
+        'dark-surface-container-lowest': '#080D0C',
+        'dark-surface-container-low': '#111917',
+        'dark-surface-container': '#16201E',
+        'dark-surface-container-high': '#1E2B28',
+        'dark-surface-container-highest': '#273633',
+        'dark-on-surface': '#E2E8E7',
+        'dark-surface-variant': '#2E3D3A',
+        'dark-on-surface-variant': '#B0BEBC',
+        'dark-outline': '#7A8A88',
+        'dark-outline-variant': '#2E3D3A',
+        'dark-inverse-surface': '#E2E8E7',
+        'dark-inverse-on-surface': '#181C1C',
+        'dark-inverse-primary': '#0F766E',
+        'dark-status-waiting': '#FBBF24',
+        'dark-on-status-waiting': '#451A03',
+        'dark-status-waiting-container': '#451A03',
+        'dark-on-status-waiting-container': '#FDE68A',
+        'dark-status-called': '#4ADE80',
+        'dark-on-status-called': '#052E16',
+        'dark-status-called-container': '#052E16',
+        'dark-on-status-called-container': '#BBF7D0',
+        'dark-status-done': '#94A3B8',
+        'dark-on-status-done': '#0F172A',
+        'dark-status-done-container': '#1E293B',
+        'dark-on-status-done-container': '#E2E8F0',
+        'dark-status-cancelled': '#F87171',
+        'dark-on-status-cancelled': '#450A0A',
+        'dark-status-cancelled-container': '#450A0A',
+        'dark-on-status-cancelled-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="bg-dark-surface-container border-b border-dark-outline-variant px-5 pt-12 pb-3 flex items-center gap-2 sticky top-0 z-20">
+      <a href="#clinics" aria-label="Retour" class="w-12 h-12 -ml-2 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Créer une clinique</h1>
+    </header>
+
+    <!-- Vue Formulaire (2 étapes pour aérer l'écran) -->
+    <main id="create-form-view" class="flex-1 px-5 pt-6 pb-8 flex flex-col justify-end gap-5">
+      <div class="grid grid-cols-2 gap-2" role="tablist" aria-label="Étapes de création">
+        <button id="sa4-tab-1" type="button" onclick="setSa4Step(1)" class="min-h-[44px] flex flex-col justify-center gap-1.5 text-left">
+          <span id="sa4-bar-1" class="h-1.5 w-full rounded-full bg-dark-primary"></span>
+          <span id="sa4-lbl-1" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">1. Clinique</span>
+        </button>
+        <button id="sa4-tab-2" type="button" onclick="setSa4Step(2)" class="min-h-[44px] flex flex-col justify-center gap-1.5 text-left">
+          <span id="sa4-bar-2" class="h-1.5 w-full rounded-full bg-dark-outline-variant"></span>
+          <span id="sa4-lbl-2" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">2. Administrateur</span>
+        </button>
+      </div>
+
+      <!-- Étape 1 : Informations clinique -->
+      <div id="sa4-step-1" class="flex flex-col gap-5">
+        <section class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-4 flex flex-col gap-3.5">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Photo de la clinique</span>
+            <label class="min-h-[72px] rounded-md bg-dark-surface-container-low border border-dashed border-dark-outline-variant p-2.5 flex items-center gap-3 cursor-pointer">
+              <div id="clinic-photo-preview" class="w-12 h-12 rounded-md bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0 overflow-hidden">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_a_photo</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p id="clinic-photo-name" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface truncate">Ajouter une photo</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant truncate">JPG ou PNG · Façade ou accueil</p>
+              </div>
+              <input type="file" accept="image/*" class="sr-only" onchange="previewClinicPhoto(this)">
+            </label>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Nom</span>
+            <input type="text" placeholder="Ex : Clinique Espoir" class="w-full min-h-[48px] px-4 rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-body-lg text-dark-on-surface">
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Ville</span>
+              <input type="text" placeholder="Ouagadougou" class="w-full min-h-[48px] px-3.5 rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-body-md text-dark-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Téléphone</span>
+              <input type="tel" placeholder="+226 25 00 00" class="w-full min-h-[48px] px-3.5 rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-body-md text-dark-on-surface tabular-nums">
+            </label>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Adresse</span>
+            <input type="text" placeholder="Secteur 15, Avenue Nkrumah" class="w-full min-h-[48px] px-4 rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-body-lg text-dark-on-surface">
+          </label>
+        </section>
+
+        <button type="button" onclick="setSa4Step(2)" class="w-full min-h-[56px] px-6 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center">
+          <span data-design-text-token="label-lg">Continuer</span>
+        </button>
+      </div>
+
+      <!-- Étape 2 : Premier administrateur -->
+      <div id="sa4-step-2" class="hidden flex flex-col gap-5">
+        <section class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-5 flex flex-col gap-4">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-primary">Premier administrateur</h2>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Nom complet</span>
+            <input type="text" placeholder="Ex : Ousmane Traoré" class="w-full min-h-[48px] px-4 rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-body-lg text-dark-on-surface">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Adresse e-mail</span>
+            <input type="email" placeholder="o.traore@clinique.bf" class="w-full min-h-[48px] px-4 rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-body-lg text-dark-on-surface">
+          </label>
+        </section>
+
+        <button type="button" onclick="showResult()" class="w-full min-h-[56px] px-6 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center">
+          <span data-design-text-token="label-lg">Créer la clinique</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Vue Résultat (Mot de passe temporaire affiché une seule fois) -->
+    <main id="create-result-view" class="hidden flex-1 max-w-[360px] mx-auto w-full px-5 py-12 flex flex-col items-center justify-center text-center gap-6">
+      <div class="w-16 h-16 rounded-full bg-dark-status-called-container text-dark-on-status-called-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Clinique créée</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Transmettez ce mot de passe temporaire à l&#39;administrateur.</p>
+      </div>
+
+      <div class="w-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-5 flex flex-col gap-3">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Mot de passe temporaire</span>
+        <div class="flex items-center justify-between gap-2 rounded-md bg-dark-surface-container-low px-4 py-3 border border-dark-outline-variant">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary tracking-wider tabular-nums">Yfq#84Km!2</span>
+          <button type="button" onclick="copyTempPwd(this)" aria-label="Copier le mot de passe" class="w-12 h-12 -mr-2 rounded-full flex items-center justify-center text-dark-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">content_copy</span>
+          </button>
+        </div>
+        <div class="rounded-md bg-dark-status-waiting-container text-dark-on-status-waiting-container px-3.5 py-2.5 flex items-center gap-2 text-left">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">warning</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Ce mot de passe ne sera plus affiché</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="showForm()" class="w-full min-h-[56px] px-6 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center">
+        <span data-design-text-token="label-lg">Terminer</span>
+      </button>
+    </main>
+  </div>
+
+  <script>
+    function setSa4Step(step) {
+      document.getElementById('sa4-step-1').classList.toggle('hidden', step !== 1);
+      document.getElementById('sa4-step-2').classList.toggle('hidden', step !== 2);
+      document.getElementById('sa4-bar-1').className = 'h-1.5 w-full rounded-full ' + (step >= 1 ? 'bg-dark-primary' : 'bg-dark-outline-variant');
+      document.getElementById('sa4-bar-2').className = 'h-1.5 w-full rounded-full ' + (step >= 2 ? 'bg-dark-primary' : 'bg-dark-outline-variant');
+      document.getElementById('sa4-lbl-1').className = 'font-label text-label-sm ' + (step === 1 ? 'text-dark-primary' : 'text-dark-on-surface-variant');
+      document.getElementById('sa4-lbl-2').className = 'font-label text-label-sm ' + (step === 2 ? 'text-dark-primary' : 'text-dark-on-surface-variant');
+    }
+    function showResult() {
+      document.getElementById('create-form-view').classList.add('hidden');
+      document.getElementById('create-result-view').classList.remove('hidden');
+    }
+    function showForm() {
+      document.getElementById('create-result-view').classList.add('hidden');
+      document.getElementById('create-form-view').classList.remove('hidden');
+      setSa4Step(1);
+    }
+    function copyTempPwd(btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('Yfq#84Km!2').catch(function () {});
+      }
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.textContent = 'check';
+        setTimeout(function () { icon.textContent = 'content_copy'; }, 1500);
+      }
+    }
+    function previewClinicPhoto(input) {
+      if (!input.files || !input.files[0]) return;
+      var file = input.files[0];
+      var nameEl = document.getElementById('clinic-photo-name');
+      var previewEl = document.getElementById('clinic-photo-preview');
+      if (nameEl) nameEl.textContent = file.name;
+      if (previewEl) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          previewEl.innerHTML = '<img src="' + e.target.result + '" alt="Aperçu clinique" class="w-full h-full object-cover">';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  </script>
+
+
+</body></html>

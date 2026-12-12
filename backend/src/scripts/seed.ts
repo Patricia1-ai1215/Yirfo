@@ -13,12 +13,11 @@ import { AuditLog } from '../modules/audit/audit-log.model.js';
 import { StatusBatch } from '../modules/doctors/status-batch.model.js';
 import { PasswordReset } from '../modules/auth/password-reset.model.js';
 import { Upload } from '../modules/admin/upload.model.js';
-import { ImageUploadLimit } from '../modules/admin/image-upload-limit.model.js';
 
-// Demo data + test accounts for every role:
+// Demo data + test accounts for every role (cahier section 10 / 14, v1.6:
 // 2 active clinics, an owner admin each, 3 doctors with schedules, one
-// receptionist per clinic, 2 patients and one SUPER_ADMIN.
-// Demo passwords are printed after seeding; never reuse them in production.
+// receptionist per clinic, one patient and one SUPER_ADMIN).
+// Passwords are documented in the root README — demo only, never reuse in prod.
 const hash = (password: string) => argon2.hash(password, { type: argon2.argon2id });
 
 // Yirfo Centre is a 24/7 health centre — the demo works at ANY hour the
@@ -48,7 +47,6 @@ async function main(): Promise<void> {
     StatusBatch.deleteMany({}),
     PasswordReset.deleteMany({}),
     Upload.deleteMany({}),
-    ImageUploadLimit.deleteMany({}),
   ]);
 
   const centre = await Clinic.create({
@@ -113,15 +111,14 @@ async function main(): Promise<void> {
 
   const staff: { role: 'PATIENT' | 'RECEPTIONIST'; name: string; email: string; password: string; clinic: Types.ObjectId | null }[] = [
     { role: 'PATIENT', name: 'Awa Kaboré', email: 'patient@yirfo.bf', password: 'Patient#2026', clinic: null },
-    { role: 'PATIENT', name: 'Mariam Ouédraogo', email: 'patient2@yirfo.bf', password: 'Patient#2026', clinic: null },
     { role: 'RECEPTIONIST', name: 'Fatou Sawadogo', email: 'reception.centre@yirfo.bf', password: 'Reception#2026', clinic: centre._id },
     { role: 'RECEPTIONIST', name: 'Idrissa Traoré', email: 'reception.nord@yirfo.bf', password: 'Reception#2026', clinic: nord._id },
   ];
 
   const doctors = [
     { fullName: 'Dr Joseph Kaboré', speciality: 'Médecine générale', email: 'kabore@yirfo.bf', password: 'Doctor#2026', clinic: centre._id, slotMinutes: 20, schedule: ALL_WEEK_07_19 },
+    { fullName: 'Dr Marie Ouédraogo', speciality: 'Pédiatrie', email: 'ouedraogo@yirfo.bf', password: 'Doctor#2026', clinic: centre._id, slotMinutes: 20, schedule: ALL_WEEK_07_19 },
     { fullName: 'Dr Ali Sawadogo', speciality: 'Médecine générale', email: 'sawadogo@yirfo.bf', password: 'Doctor#2026', clinic: nord._id, slotMinutes: 30, schedule: MON_FRI_08_16 },
-    { fullName: 'Dr Aminata Nikiéma', speciality: 'Pédiatrie', email: 'nikiema@yirfo.bf', password: 'Doctor#2026', clinic: centre._id, slotMinutes: 20, schedule: MON_FRI_08_16 },
   ];
 
   for (const person of staff) {
@@ -168,12 +165,11 @@ async function main(): Promise<void> {
       '  admin@yirfo.bf              Admin#2026      (ADMIN owner, Clinique Yirfo Centre)',
       '  admin.nord@yirfo.bf         Admin#2026      (ADMIN owner, Clinique Yirfo Nord)',
       '  patient@yirfo.bf            Patient#2026    (PATIENT)',
-      '  patient2@yirfo.bf           Patient#2026    (PATIENT)',
       '  reception.centre@yirfo.bf   Reception#2026  (RECEPTIONIST, Clinique Yirfo Centre)',
       '  reception.nord@yirfo.bf     Reception#2026  (RECEPTIONIST, Clinique Yirfo Nord)',
       '  kabore@yirfo.bf             Doctor#2026     (DOCTOR, Dr Joseph Kaboré)',
+      '  ouedraogo@yirfo.bf          Doctor#2026     (DOCTOR, Dr Marie Ouédraogo)',
       '  sawadogo@yirfo.bf           Doctor#2026     (DOCTOR, Dr Ali Sawadogo)',
-      '  nikiema@yirfo.bf            Doctor#2026     (DOCTOR, Dr Aminata Nikiéma)',
       `  clinics: ${centre.name} (code ${centre.code}), ${nord.name} (code ${nord.code})`,
       '',
     ].join('\n'),

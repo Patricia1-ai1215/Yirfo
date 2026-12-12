@@ -1,6 +1,6 @@
 import argon2 from 'argon2';
 import assert from 'node:assert/strict';
-import { afterEach, before, beforeEach } from 'node:test';
+import { afterEach, beforeEach } from 'node:test';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
 import request from 'supertest';
@@ -112,9 +112,8 @@ export const TEST_NOW = new Date('2026-12-07T07:30:00.000Z');
 assert.equal(weekdayOfDate(MONDAY), 1, 'MONDAY fixture must be a Monday');
 export { setClock };
 
-/** Freeze fixtures and tests to a stable clinic-local day — call in hooks. */
+/** Freeze the clock before each test, unfreeze after — call in hooks. */
 export function useFrozenClock(): void {
-  before(() => setClock(TEST_NOW));
   beforeEach(() => setClock(TEST_NOW));
   afterEach(() => setClock(null));
 }
