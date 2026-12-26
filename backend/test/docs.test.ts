@@ -27,7 +27,7 @@ describe('OpenAPI documentation', () => {
     assert.ok(res.body.components?.securitySchemes?.bearerAuth, 'bearerAuth scheme required');
   });
 
-  it('documents exactly the 70 API endpoints + /health — nothing missing', async () => {
+  it('documents exactly the 71 API endpoints + /health — nothing missing', async () => {
     const res = await request(app).get('/api/openapi.json');
     const paths = res.body.paths as Record<string, Record<string, unknown>>;
     const methods = ['get', 'post', 'put', 'patch', 'delete'];
@@ -39,7 +39,7 @@ describe('OpenAPI documentation', () => {
       }
     }
 
-    assert.equal(operations.length, 71, `expected 71 operations (70 API + health), got ${operations.length}\n${operations.join('\n')}`);
+    assert.equal(operations.length, 72, `expected 72 operations (71 API + health), got ${operations.length}\n${operations.join('\n')}`);
     assert.ok(paths['/health']?.get, '/health must be documented');
     assert.ok(paths['/api/v1/auth/login']?.post, 'auth/login must be documented');
     assert.ok(paths['/api/v1/tickets/me']?.get && paths['/api/v1/tickets/me']?.delete, 'tickets/me GET+DELETE');
@@ -82,7 +82,7 @@ describe('OpenAPI documentation', () => {
         checked += 1;
       }
     }
-    assert.equal(checked, 71);
+    assert.equal(checked, 72);
   });
 
   it('resolves every $ref used by the spec (schemas + responses exist)', async () => {

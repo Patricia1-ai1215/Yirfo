@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import type { AddressInfo } from 'node:net';
 import { after, before, describe, it } from 'node:test';
 import request from 'supertest';
 
@@ -18,6 +19,7 @@ import {
   useFrozenClock,
 } from './helpers.js';
 import { QueueTicket } from '../src/modules/tickets/queue-ticket.model.js';
+import { closeAllDisplayStreams } from '../src/modules/display/display.service.js';
 
 // Queue tickets (US06–US09, US11–US14, R1–R5, R8, R10–R12, R15).
 // Clock frozen Monday 2026-12-07 09:30 Ouagadougou.
@@ -607,13 +609,17 @@ describe('R15 — waiting-room display + audit trail (R13)', () => {
   after(teardownDb);
   useFrozenClock();
 
-  it('display token shows called numbers only — never a name', async () => {
+  it('display token shows called number, patient name and room (explicit R15 waiver)', async () => {
     const clinic = await seedClinic({ name: 'Display Clinic' });
     const clinicId = clinic._id.toString();
+    const doctor = await seedDoctor(clinicId, { fullName: 'Dr Salle Un' });
     const patient = await makePatient();
     await request(app).post(`/api/v1/clinics/${clinicId}/tickets`).set(await bearer(patient.accessToken));
     const receptionist = await makeStaff('RECEPTIONIST', { clinicId });
-    await request(app).post(`/api/v1/clinics/${clinicId}/queue/next`).set(await bearer(receptionist.accessToken));
+    await request(app)
+      .post(`/api/v1/clinics/${clinicId}/queue/next`)
+      .send({ doctorId: doctor._id.toString() })
+      .set(await bearer(receptionist.accessToken));
 
     const mint = await request(app)
       .post(`/api/v1/clinics/${clinicId}/display/token`)
@@ -627,7 +633,10 @@ describe('R15 — waiting-room display + audit trail (R13)', () => {
     assert.equal(view.status, 200);
     assert.equal(view.body.data.called.length, 1);
     assert.ok(view.body.data.called[0].number >= 1);
-    assert.equal(JSON.stringify(view.body.data).includes('patientName'), false);
+    assert.equal(view.body.data.called[0].patientName, 'Awa Kaboré');
+    assert.equal(view.body.data.called[0].doctorName, 'Dr Salle Un');
+    assert.equal(JSON.stringify(view.body.data).includes('email'), false);
+    assert.equal(JSON.stringify(view.body.data).includes('phone'), false);
 
     const wrongClinic = await seedClinic({ name: 'Display Other' });
     const stolen = await request(app)
@@ -637,6 +646,84 @@ describe('R15 — waiting-room display + audit trail (R13)', () => {
 
     const noToken = await request(app).get(`/api/v1/clinics/${clinicId}/display`);
     assert.equal(noToken.status, 401);
+  });
+
+  it('display SSE stream pushes the called patient and room automatically on callNext and recall', async () => {
+    const clinic = await seedClinic({ name: 'Display Stream Clinic' });
+    const clinicId = clinic._id.toString();
+    const doctor = await seedDoctor(clinicId, { fullName: 'Dr Salle Un' });
+    const patient = await makePatient();
+    const receptionist = await makeStaff('RECEPTIONIST', { clinicId });
+    const mint = await request(app)
+      .post(`/api/v1/clinics/${clinicId}/display/token`)
+      .set(await bearer(receptionist.accessToken));
+    const token = mint.body.data.token;
+
+    const server = app.listen(0);
+    const port = (server.address() as AddressInfo).port;
+    const ac = new AbortController();
+    try {
+      const res = await fetch(
+        `http://127.0.0.1:${port}/api/v1/clinics/${clinicId}/display/stream`,
+        { headers: { Authorization: `Bearer ${token}` }, signal: ac.signal },
+      );
+      assert.equal(res.status, 200);
+      const reader = res.body!.getReader();
+      let buffer = '';
+      const nextSnapshot = async (): Promise<any> => {
+        const deadline = Date.now() + 4000;
+        while (Date.now() < deadline) {
+          const sep = buffer.indexOf('\n\n');
+          if (sep >= 0) {
+            const block = buffer.slice(0, sep);
+            buffer = buffer.slice(sep + 2);
+            if (block.startsWith('event: display')) {
+              const line = block.split('\n').find((l) => l.startsWith('data: '));
+              if (line) return JSON.parse(line.slice(6));
+            }
+            continue;
+          }
+          const { value, done } = await reader.read();
+          if (done) throw new Error('display stream closed');
+          buffer += new TextDecoder().decode(value);
+        }
+        throw new Error('timed out waiting for display event');
+      };
+
+      // Initial snapshot on connect (no called ticket yet).
+      assert.equal((await nextSnapshot()).called.length, 0);
+
+      await request(app)
+        .post(`/api/v1/clinics/${clinicId}/tickets`)
+        .set(await bearer(patient.accessToken));
+      await request(app)
+        .post(`/api/v1/clinics/${clinicId}/queue/next`)
+        .send({ doctorId: doctor._id.toString() })
+        .set(await bearer(receptionist.accessToken));
+      let called = await nextSnapshot();
+      const deadlineCalled = Date.now() + 4000;
+      while (called.called.length === 0 && Date.now() < deadlineCalled) {
+        called = await nextSnapshot();
+      }
+      assert.equal(called.called.length, 1);
+      assert.equal(called.called[0].number, 1);
+      assert.equal(called.called[0].patientName, 'Awa Kaboré');
+      assert.equal(called.called[0].doctorName, 'Dr Salle Un');
+
+      await request(app)
+        .post(`/api/v1/tickets/${(await QueueTicket.findOne({ clinicId }))!._id}/recall`)
+        .set(await bearer(receptionist.accessToken));
+      let recalled = await nextSnapshot();
+      const deadlineRecall = Date.now() + 4000;
+      while (recalled.called[0].recallCount === 0 && Date.now() < deadlineRecall) {
+        recalled = await nextSnapshot();
+      }
+      assert.equal(recalled.called[0].recallCount, 1);
+    } finally {
+      ac.abort();
+      closeAllDisplayStreams();
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
   });
 
   it('audit trail records CALL_NEXT and is staff-scoped (R13)', async () => {

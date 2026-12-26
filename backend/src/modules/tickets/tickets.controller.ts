@@ -5,6 +5,7 @@ import { zonedDay, now } from '../../shared/clock.js';
 import { openStream } from './realtime.js';
 import { queueSnapshot } from './queue-view.js';
 import * as service from './tickets.service.js';
+import { signDisplayToken } from '../display/display.service.js';
 import { Clinic } from '../clinics/clinic.model.js';
 import { listAuditLogs } from '../audit/audit.service.js';
 import { listClinicDay } from '../appointments/appointments.service.js';
@@ -158,5 +159,5 @@ export async function displayToken(req: Request, res: Response): Promise<void> {
   const u = requireStaff(req);
   const { id } = res.locals.validated!.params as unknown as { id: string };
   if (u.clinicId !== id) throw AppError.forbidden('You can only act within your own clinic');
-  res.json({ data: await service.signDisplayToken(id) });
+  res.json({ data: await signDisplayToken(id) });
 }

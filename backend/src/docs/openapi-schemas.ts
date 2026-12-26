@@ -351,8 +351,14 @@ S3_NOT_CONFIGURED, INVALID_IMAGE`),
       pausedReason: nullable(str()),
       called: arr(
         obj(
-          { number: int(), doctorName: nullable(str('Room label — never a patient name (R15)')), calledAt: str('ISO date-time') },
-          ['number', 'doctorName', 'calledAt'],
+          {
+            number: int(),
+            patientName: nullable(str('Called patient name (explicit R15 waiver)')),
+            doctorName: nullable(str('Room label (doctor full name)')),
+            recallCount: int(),
+            calledAt: str('ISO date-time'),
+          },
+          ['number', 'patientName', 'doctorName', 'recallCount', 'calledAt'],
         ),
       ),
     },

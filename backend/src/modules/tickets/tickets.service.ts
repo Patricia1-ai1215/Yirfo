@@ -1,8 +1,5 @@
-import { createHash } from 'node:crypto';
 import type { Types } from 'mongoose';
-import { SignJWT, jwtVerify } from 'jose';
 
-import { env } from '../../config/env.js';
 import { AppError, ErrorCode } from '../../shared/errors.js';
 import { isClinicOpen, now, weekdayOfDate, zonedDay, zonedMinutes } from '../../shared/clock.js';
 import { writeAudit } from '../audit/audit-log.model.js';
@@ -511,61 +508,5 @@ export async function queueStats(clinicId: string) {
     avgConsultationMinutes: avg,
     queuePaused: clinic.queuePaused,
     pausedReason: clinic.queuePaused ? clinic.pausedReason ?? null : null,
-  };
-}
-
-// ---------------- Waiting-room display (R15) ----------------
-
-function displaySecret(): Uint8Array {
-  // Dedicated derived secret — display tokens never authenticate as users.
-  return createHash('sha256').update(`${env.JWT_ACCESS_SECRET}:display`).digest();
-}
-
-/** Mints a long-lived screen token for the waiting-room display (section 21). */
-export async function signDisplayToken(clinicId: string): Promise<{ token: string }> {
-  const token = await new SignJWT({ scope: 'display', cid: clinicId })
-    .setProtectedHeader({ alg: 'HS256' })
-    .setIssuedAt()
-    .setExpirationTime('30d')
-    .sign(displaySecret());
-  return { token };
-}
-
-export async function verifyDisplayToken(clinicId: string, token: string): Promise<void> {
-  try {
-    const { payload } = await jwtVerify(token, displaySecret());
-    if (payload.scope !== 'display' || payload.cid !== clinicId) throw new Error('scope/clinic mismatch');
-  } catch {
-    throw new AppError(401, ErrorCode.INVALID_QR, 'Invalid display token');
-  }
-}
-
-/**
- * R15 — the waiting-room screen sees ONLY called numbers and the room
- * (doctor), never a patient name.
- */
-export async function displayView(clinicId: string): Promise<{
-  day: string;
-  queuePaused: boolean;
-  pausedReason: string | null;
-  called: { number: number; doctorName: string | null; calledAt: Date }[];
-}> {
-  const clinic = await loadClinic(clinicId);
-  const day = zonedDay(now(), clinic.timezone);
-  const called = await QueueTicket.find({ clinicId, day, status: 'CALLED' })
-    .sort({ calledAt: -1 })
-    .limit(10)
-    .populate<{ doctorId: { fullName: string } | null }>('doctorId', 'fullName')
-    .lean();
-
-  return {
-    day,
-    queuePaused: clinic.queuePaused,
-    pausedReason: clinic.queuePaused ? clinic.pausedReason ?? null : null,
-    called: called.map((t) => ({
-      number: t.number,
-      doctorName: (t.doctorId as unknown as { fullName: string } | null)?.fullName ?? null,
-      calledAt: t.calledAt ?? t.createdAt ?? now(),
-    })),
   };
 }

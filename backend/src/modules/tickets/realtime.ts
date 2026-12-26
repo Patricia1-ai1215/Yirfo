@@ -5,6 +5,7 @@ import { now } from '../../shared/clock.js';
 import { positionFor, queueSnapshot } from './queue-view.js';
 import { QueueTicket, type IQueueTicket } from './queue-ticket.model.js';
 import { Clinic } from '../clinics/clinic.model.js';
+import { broadcastDisplay } from '../display/display.service.js';
 
 /**
  * In-memory SSE registry (cahier section 9):
@@ -85,6 +86,7 @@ export function openStream(
  * subscriber's own payload and pushes it — patients never see each other.
  */
 export async function broadcast(clinicId: string, day: string): Promise<void> {
+  void broadcastDisplay(clinicId, day).catch(() => undefined);
   const targets = [...clients.values()].filter((c) => c.clinicId === clinicId && c.day === day);
   if (targets.length === 0) return;
 

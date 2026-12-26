@@ -16,7 +16,7 @@ import authRoutes from './modules/auth/auth.routes.js';
 import onboardingRoutes from './modules/onboarding/onboarding.routes.js';
 import clinicRoutes from './modules/clinics/clinics.routes.js';
 import queueRoutes from './modules/tickets/queue.routes.js';
-import displayRoutes from './modules/tickets/display.routes.js';
+import displayRoutes from './modules/display/display.routes.js';
 import ticketRoutes from './modules/tickets/tickets.routes.js';
 import appointmentRoutes from './modules/appointments/appointments.routes.js';
 import doctorRoutes from './modules/doctors/doctors.routes.js';

@@ -303,10 +303,20 @@ export const openApiSpec: Record<string, unknown> = {
       get: {
         tags: ['Display'],
         summary: 'Waiting-room screen payload (R15)',
-        description: 'Bearer display token (minted by POST …/display/token) — NOT a user session. Returns called numbers + room only, never a patient name.',
+        description: 'Bearer display token (minted by POST /display/token) — NOT a user session. Returns called numbers, patient name and room (explicit client waiver of R15).',
         security: DISPLAY,
         parameters: [clinicIdParam],
         responses: { 200: ok(dataOf('DisplayView')), 401: resp('Unauthorized') },
+      },
+    },
+    '/api/v1/clinics/{id}/display/stream': {
+      get: {
+        tags: ['Display'],
+        summary: 'Realtime waiting-room screen stream (SSE)',
+        description: 'Bearer display token. Emits `event: display` with a DisplayView snapshot on connect and on every queue mutation (callNext, done, absent, recall, revert, pause).',
+        security: DISPLAY,
+        parameters: [clinicIdParam],
+        responses: { 200: json(dataOf('DisplayView'), 'text/event-stream'), 401: resp('Unauthorized') },
       },
     },
     '/api/v1/clinics/{id}/display/token': {
