@@ -4,6 +4,7 @@ import { AppError } from '../../shared/errors.js';
 import { escapeRegExp, pageMeta, type PageMeta } from '../../shared/pagination.js';
 import { Clinic, type IClinic } from './clinic.model.js';
 import { Doctor, type IDoctor } from '../doctors/doctor.model.js';
+import { User } from '../auth/user.model.js';
 
 /**
  * Patient-facing clinic data (section 7). Only ACTIVE clinics exist for
@@ -99,5 +100,31 @@ export async function listDoctors(clinicId: string) {
   const clinic = await getActiveClinicOr404(clinicId);
 
   const doctors = await Doctor.find({ clinicId: clinic._id }).sort({ fullName: 1 }).lean();
-  return { data: doctors.map((d) => toDoctorDTO(d as IDoctor & { _id: Types.ObjectId })) };
+  const doctorIds = doctors.map((d) => d._id);
+  const linkedUserIds = doctors
+    .map((d) => d.userId)
+    .filter((id): id is Types.ObjectId => Boolean(id));
+  const deactivatedUsers = await User.find({
+    isActive: false,
+    $or: [
+      ...(linkedUserIds.length ? [{ _id: { $in: linkedUserIds } }] : []),
+      { doctorId: { $in: doctorIds } },
+    ],
+  })
+    .select({ _id: 1, doctorId: 1 })
+    .lean();
+  const deactivatedUserIds = new Set(
+    deactivatedUsers.map((u) => u._id.toString()),
+  );
+  const deactivatedDoctorIds = new Set(
+    deactivatedUsers
+      .map((u) => u.doctorId?.toString())
+      .filter((id): id is string => Boolean(id)),
+  );
+  const activeDoctors = doctors.filter(
+    (d) =>
+      (!d.userId || !deactivatedUserIds.has(d.userId.toString())) &&
+      !deactivatedDoctorIds.has(d._id.toString()),
+  );
+  return { data: activeDoctors.map((d) => toDoctorDTO(d as IDoctor & { _id: Types.ObjectId })) };
 }
