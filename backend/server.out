@@ -1,0 +1,2 @@
+{"level":30,"time":1798400273235,"service":"yirfohqueue-api","db":"yirfo","msg":"[db] connected"}
+{"level":30,"time":1798400273252,"service":"yirfohqueue-api","msg":"[api] listening on http://localhost:3000 (development)"}

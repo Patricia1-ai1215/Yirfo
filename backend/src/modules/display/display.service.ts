@@ -56,7 +56,7 @@ interface DisplayClient {
 }
 
 const clients = new Map<string, DisplayClient>();
-const HEARTBEAT_MS = 25_000;
+const HEARTBEAT_MS = 15_000;
 
 function displaySecret(): Uint8Array {
   // Dedicated derived secret — display tokens never authenticate as users.
@@ -160,6 +160,8 @@ export function openDisplayStream(req: Request, res: Response, clinicId: string)
     'X-Accel-Buffering': 'no',
   });
   res.flushHeaders?.();
+  // Initial keepalive so proxies/buffers don't close an "idle" SSE response.
+  res.write(': connected\n\n');
 
   // One live connection per display (clinic): replace the previous one.
   for (const existing of clients.values()) {
