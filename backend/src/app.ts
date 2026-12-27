@@ -52,6 +52,8 @@ const corsOptions: CorsOptions = {
     const allowed = env.CORS_ORIGINS.split(',')
       .map((value) => value.trim())
       .filter(Boolean);
+    // Dedicated waiting-room display microservice (separate Vercel deploy).
+    allowed.push('https://yirfo-display-tv.vercel.app');
     if (!origin || allowed.includes(origin)) return callback(null, true);
     if (!isProd && allowed.length === 0) return callback(null, true); // dev convenience
     callback(null, false); // block silently — no error for the client to probe
