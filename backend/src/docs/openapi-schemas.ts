@@ -361,8 +361,19 @@ S3_NOT_CONFIGURED, INVALID_IMAGE`),
           ['number', 'patientName', 'doctorName', 'recallCount', 'calledAt'],
         ),
       ),
+      waiting: arr(
+        obj(
+          {
+            number: int(),
+            patientName: nullable(str('Patient name (explicit R15 waiver)')),
+            doctorName: nullable(str('Room label (doctor full name)')),
+          },
+          ['number', 'patientName', 'doctorName'],
+        ),
+      ),
+      waitingCount: int(),
     },
-    ['day', 'queuePaused', 'pausedReason', 'called'],
+    ['day', 'queuePaused', 'pausedReason', 'called', 'waiting', 'waitingCount'],
   ),
   DayAppointmentRow: obj(
     {

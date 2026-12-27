@@ -32,11 +32,19 @@ export interface DisplayCall {
   calledAt: string;
 }
 
+export interface DisplayWaiting {
+  number: number;
+  patientName: string | null;
+  doctorName: string | null;
+}
+
 export interface DisplaySnapshot {
   day: string;
   queuePaused: boolean;
   pausedReason: string | null;
   called: DisplayCall[];
+  waiting: DisplayWaiting[];
+  waitingCount: number;
 }
 
 interface DisplayClient {
@@ -88,13 +96,14 @@ export async function extractDisplayToken(req: Request, clinicId: string): Promi
 export async function displayView(clinicId: string): Promise<DisplaySnapshot> {
   const clinic = await loadClinic(clinicId);
   const day = zonedDay(now(), clinic.timezone);
-  const called = await QueueTicket.find({ clinicId, day, status: 'CALLED' })
-    .sort({ calledAt: -1 })
-    .limit(10)
-    .lean();
+  const [called, waiting] = await Promise.all([
+    QueueTicket.find({ clinicId, day, status: 'CALLED' }).sort({ calledAt: -1 }).limit(10).lean(),
+    QueueTicket.find({ clinicId, day, status: 'WAITING' }).sort({ number: 1 }).limit(10).lean(),
+  ]);
 
-  const patientIds = [...new Set(called.map((t) => t.patientId?.toString()).filter(Boolean))] as string[];
-  const doctorIds = [...new Set(called.map((t) => t.doctorId?.toString()).filter(Boolean))] as string[];
+  const allTickets = [...called, ...waiting];
+  const patientIds = [...new Set(allTickets.map((t) => t.patientId?.toString()).filter(Boolean))] as string[];
+  const doctorIds = [...new Set(allTickets.map((t) => t.doctorId?.toString()).filter(Boolean))] as string[];
   const [patients, doctors] = await Promise.all([
     patientIds.length
       ? User.find({ _id: { $in: patientIds } }).select({ name: 1 }).lean()
@@ -119,6 +128,14 @@ export async function displayView(clinicId: string): Promise<DisplaySnapshot> {
       recallCount: t.recallCount ?? 0,
       calledAt: (t.calledAt ?? t.createdAt ?? now()).toISOString(),
     })),
+    waiting: waiting.map((t) => ({
+      number: t.number,
+      patientName: t.patientId
+        ? patientNames.get(t.patientId.toString()) ?? null
+        : t.walkInName ?? null,
+      doctorName: t.doctorId ? doctorNames.get(t.doctorId.toString()) ?? null : null,
+    })),
+    waitingCount: waiting.length,
   };
 }
 
